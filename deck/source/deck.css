@@ -943,3 +943,61 @@ section#aws-console.pattern { justify-content: center; align-items: center; padd
 #review-ci .rc-ico { margin-left: auto; width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--c) 13%, #FFFFFF); color: var(--c); display: flex; align-items: center; justify-content: center; }
 #review-ci .rc-ico svg { width: 30px; height: 30px; }
 #review-ci .rc-card .hc-tag { width: 100%; }
+/* about slide, a bit bigger */
+#about.about2 .about-strip { left: 70px; top: 80px; width: 1780px; height: 920px; gap: 60px; padding: 56px 64px; }
+#about .about-text, #about .qr { zoom: 1.14; }
+#about.about2 .about-strip { left: 110px; top: 120px; width: 1700px; height: 840px; gap: 60px; padding: 48px 64px; }
+#about .about-text, #about .qr { zoom: 1.1; }
+/* footer: date in the middle */
+.stage > section > .wm p { flex: 1; }
+.stage > section > .wm p:last-child { text-align: right; }
+.stage > section > .wm .wm-date { text-align: center; }
+
+/* blurred logo backdrop behind every content slide */
+.stage > section { isolation: isolate; }
+.pat.bgpat { z-index: -1; filter: blur(5px); opacity: 0.6; pointer-events: none; }
+/* let the backdrop show through the big title strips */
+.click2 .strip { background: transparent; }
+/* print: backdrop-filter is not printed, so give the cover panel a solid fill */
+@media print { #cover .strip { background: rgba(251, 250, 246, 0.92); } }
+
+/* focus-sg slide: VPC done, security group in focus */
+#focus-sg > h2 { font-size: 66px; white-space: nowrap; letter-spacing: -1px; }
+#focus-sg .ex-list > .lbl { font-size: 34px; }
+#focus-sg .fv-dim { filter: blur(5px); opacity: 0.35; }
+#focus-sg .fv-on { color: var(--purple); font-weight: 700; }
+#focus-sg .vpc { border-color: #5C4EE5; box-shadow: 0 0 0 6px rgba(92, 78, 229, 0.15); }
+#focus-sg > h2 { font-size: 96px; line-height: 1.05; letter-spacing: -2px; }
+#focus-sg .vpc.fe-done { border-color: #1E7B45; box-shadow: 0 0 0 6px rgba(30, 123, 69, 0.14); }
+#focus-sg .fe-check { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #1E7B45; color: #FFFFFF; font-size: 18px; font-weight: 700; margin-right: 10px; vertical-align: middle; }
+#focus-sg .fe-ok { color: #1E7B45; font-weight: 600; }
+#focus-sg .fe-ok::marker { content: "✓  "; color: #1E7B45; font-weight: 700; }
+#focus-sg .fe-focus { box-shadow: 0 0 0 4px rgba(92, 78, 229, 0.35); }
+#focus-sg .fe-tick { position: absolute; right: -12px; bottom: -14px; z-index: 2; display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: #1E7B45; color: #FFFFFF; font-size: 17px; font-weight: 800; box-shadow: 0 2px 4px rgba(15, 27, 45, 0.18); }
+#focus-sg .fe-tick.inl { position: relative; right: auto; bottom: auto; vertical-align: middle; margin-left: 12px; }
+#focus-sg .chip.fe-focus { position: relative; background: #FFFFFF; color: #5C4EE5; border: 3px dashed #5C4EE5; box-shadow: none; }
+#focus-sg .fe-new { position: absolute; top: -14px; right: -10px; background: #5C4EE5; color: #FFFFFF; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; }
+#focus-sg .row { gap: 22px; }
+#focus-sg .sg.fs-focus { position: relative; background: #FFFFFF; border: 3px dashed #5C4EE5; box-shadow: 0 0 0 4px rgba(92, 78, 229, 0.25); }
+#focus-sg .sg.fs-focus > .fe-new { top: -14px; right: 18px; font-size: 15px; padding: 3px 10px; }
+/* compact code window for the longer sg.tf and ec2.tf */
+.um-compact .um-win .tw-body p { font-size: 16px; line-height: 23px; }
+.um-compact .um-br p { font-size: 17px; }
+#add-sg > h2 { font-size: 96px; letter-spacing: -2px; }
+#add-sg .um-reg b { color: #5C4EE5; }
+/* visit-app slide: check DNS, curl, browser */
+#visit-app > h2 { font-size: 96px; letter-spacing: -2px; }
+#visit-app .va { display: grid; grid-template-columns: 720px 1fr; gap: 48px; margin-top: 28px; align-items: start; }
+#visit-app .va-left, #visit-app .va-right { display: flex; flex-direction: column; gap: 14px; }
+#visit-app .va-left .di-step:not(:first-child) { margin-top: 12px; }
+#visit-app .va-left .di-term .tw-body { padding: 14px 22px 16px; }
+#visit-app .va-left .di-term .tw-body p { font-size: 20px; line-height: 1.5; }
+#visit-app .va-solved { background: #F1F8F3; border: 3px solid #1E7B45; border-radius: 16px; margin-top: 22px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+#visit-app .va-solved p { font-size: 22px; line-height: 1.35; }
+#visit-app .va-solved .va-h { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; color: #1E7B45; }
+#visit-app .va-win { width: 100%; background: #FFFFFF; }
+#visit-app .va-page { padding: 44px 52px 56px; font-family: Tahoma, Verdana, Arial, sans-serif; color: #000000; display: flex; flex-direction: column; gap: 18px; }
+#visit-app .va-page h3 { font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 40px; font-weight: 700; }
+#visit-app .va-page p { font-size: 22px; line-height: 1.45; }
+#visit-app .va-page u { color: #0000EE; }
+#thanks .qr { zoom: 1.45; }

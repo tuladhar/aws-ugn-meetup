@@ -1,0 +1,41 @@
+<section id="visit-app" class="light">
+<h2>Check it: visit the <span class="tf-purple">website</span></h2>
+<div class="va">
+<div class="va-left">
+<p class="di-step"><span class="num">1</span>Check the DNS record</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">dig</span> <span class="t-flag">+short</span> <span class="t-val">aws-ugn-meetup.purutuladhar.com</span></p>
+<p><span class="di-ok">54.156.179.154</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num">2</span>Check the web server</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">curl</span> <span class="t-flag">-I</span> <span class="t-val">http://aws-ugn-meetup.purutuladhar.com</span></p>
+<p><span class="di-ok">HTTP/1.1 200 OK</span></p>
+<p><span class="it-out">Server: </span><span class="t-val">nginx/1.24.0 (Ubuntu)</span></p>
+</div>
+</div>
+<div class="va-solved">
+<p class="va-h">✓ All from code</p>
+<p>VPC → security group → EC2 → public IP → DNS. Nothing clicked.</p>
+</div>
+</div>
+<div class="va-right">
+<p class="di-step"><span class="num">3</span>Open it in the browser</p>
+<div class="cn-win va-win">
+<div class="cn-chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="cn-url">aws-ugn-meetup.purutuladhar.com</p></div>
+<div class="va-page">
+<h3>Welcome to Terraform on AWS demo!</h3>
+<p>If you see this page, the demo is working. Everything behind it, from the VPC to this DNS name, was built with Terraform.</p>
+<p>The code is on GitHub at <u>github.com/tuladhar/aws-ugn-meetup</u>.</p>
+<p><i>Thank you for listening to the talk!</i></p>
+</div>
+</div>
+</div>
+</div>
+<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is our own welcome page, written by the boot script. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
+</section>

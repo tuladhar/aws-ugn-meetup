@@ -1,0 +1,70 @@
+<section id="add-sg" class="light um-compact">
+<h2>Add a <span class="tf-purple">security group</span></h2>
+<div class="um">
+<div class="um-left">
+<p class="di-step"><span class="num">1</span>Create sg.tf</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">sg.tf</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>A firewall for the server</p>
+<div class="um-reg">
+<p>Nothing gets in unless a rule allows it.</p>
+<p>We open <b>port 80</b> for the website, and nothing else.</p>
+</div>
+<p class="di-step"><span class="num">3</span>Plan and apply</p>
+<div class="tw di-term um-plan">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">plan</span></p>
+<p><span class="t-c">  # aws_security_group.web will be created</span></p>
+<p><span class="di-ok">Plan: 1 to add</span><span class="it-out">, 0 to change, 0 to destroy.</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+<p><span class="di-ok">Apply complete! Resources: 1 added,</span></p>
+<p><span class="di-ok">0 changed, 0 destroyed.</span></p>
+</div>
+</div>
+</div>
+<div class="um-right">
+<p class="di-step"><span class="num">2</span>Open port 80 for the web</p>
+<div class="um-code">
+<div class="tw vsc di-term um-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">sg.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>sg.tf<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup-demo › sg.tf</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-act">resource</span> <span class="t-val">"aws_security_group"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">name</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"aws-ugn-meetup-web"</span></p>
+<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">vpc_id</span>&#160;&#160;&#160;= <span class="t-id">module.vpc.vpc_id</span></p>
+<p><span class="ln">5</span>&#160;</p>
+<p><span class="ln">6</span>&#160;&#160;<span class="t-flag">ingress</span> {</p>
+<p><span class="ln">7</span>&#160;&#160;&#160;&#160;<span class="t-flag">from_port</span>&#160;&#160;&#160;= <span class="t-id">80</span></p>
+<p><span class="ln">8</span>&#160;&#160;&#160;&#160;<span class="t-flag">to_port</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-id">80</span></p>
+<p><span class="ln">9</span>&#160;&#160;&#160;&#160;<span class="t-flag">protocol</span>&#160;&#160;&#160;&#160;= <span class="t-val">"tcp"</span></p>
+<p><span class="ln">10</span>&#160;&#160;&#160;&#160;<span class="t-flag">cidr_blocks</span> = [<span class="t-val">"0.0.0.0/0"</span>]</p>
+<p><span class="ln">11</span>&#160;&#160;}</p>
+<p><span class="ln">12</span>&#160;</p>
+<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">egress</span> {</p>
+<p><span class="ln">14</span>&#160;&#160;&#160;&#160;<span class="t-flag">from_port</span>&#160;&#160;&#160;= <span class="t-id">0</span></p>
+<p><span class="ln">15</span>&#160;&#160;&#160;&#160;<span class="t-flag">to_port</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-id">0</span></p>
+<p><span class="ln">16</span>&#160;&#160;&#160;&#160;<span class="t-flag">protocol</span>&#160;&#160;&#160;&#160;= <span class="t-val">"-1"</span></p>
+<p><span class="ln">17</span>&#160;&#160;&#160;&#160;<span class="t-flag">cidr_blocks</span> = [<span class="t-val">"0.0.0.0/0"</span>]</p>
+<p><span class="ln">18</span>&#160;&#160;}</p>
+<p><span class="ln">19</span>}</p>
+</div>
+</div>
+<div class="um-notes">
+<div class="um-br" style="top:0px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_security_group</b>, named <b>web</b></p></div>
+<div class="um-br" style="top:23px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Our provider, a name, and it lives in our <b>VPC</b></p></div>
+<div class="um-br" style="top:115px; height:138px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>In</b>: allow web traffic, TCP port 80, from anywhere</p></div>
+<div class="um-br" style="top:276px; height:138px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>Out</b>: allow everything, so the server can download nginx</p></div>
+</div>
+</div>
+</div>
+</div>
+<aside>Before the server, its firewall. Step one: create sg.tf. Step two: a resource block, type aws_security_group, named web, in our VPC: module.vpc.vpc_id comes straight from the VPC module. An ingress rule lets traffic in: TCP port 80, the web, from anywhere. Nothing else gets in, so no SSH. An egress rule lets traffic out, so the server can download nginx. The tip: a security group is a firewall around the instance; nothing gets in unless a rule allows it. Step three: terraform plan shows 1 to add, and apply creates it.</aside>
+</section>

@@ -60,12 +60,19 @@ def icon(m):
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
 
 
-WATERMARK = ('<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p>'
+WATERMARK = ('<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p>'
              '<p>Terraform on AWS by Puru Tuladhar</p></div>')
+
+
+BACKDROP = re.search(r'<div class="pat">.*?</div>', (SRC / "slides" / "about.html").read_text(), re.S).group(0).replace('class="pat"', 'class="pat bgpat" aria-hidden="true"', 1)
 
 
 def slide_html(sid):
     html = (SRC / "slides" / f"{sid}.html").read_text()
+    if sid not in ("cover", "about") and 'class="pat"' not in html:
+        # the blurred AWS and Terraform logo backdrop from the about slide
+        j = html.index(">") + 1
+        html = html[:j] + "\n" + BACKDROP + html[j:]
     html = re.sub(r"/_blob/([0-9a-f]{32})", blob, html)
     html = re.sub(r'<x-icon([^>]*?name="([^"]+)"[^>]*)></x-icon>', icon, html)
     html = re.sub(r'<x-icon([^>]*?name="([^"]+)"[^>]*)>', icon, html)

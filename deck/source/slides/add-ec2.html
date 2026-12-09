@@ -1,18 +1,18 @@
-<section id="add-ec2" class="light">
+<section id="add-ec2" class="light um-compact">
 <h2>Add <span class="tf-purple">EC2</span> and a public IP</h2>
 <div class="um">
 <div class="um-left">
-<p class="di-step"><span class="num">1</span>Create ec2.tf</p>
+<p class="di-step"><span class="num">1</span>Create the two files</p>
 <div class="tw di-term">
 <div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
 <div class="tw-body">
-<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">ec2.tf</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">ec2.tf user_data.sh</span></p>
 </div>
 </div>
 <p class="di-step"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>Resources link together</p>
 <div class="um-reg">
-<p><b class="mono">module.vpc.public_subnets[0]</b> and <b class="mono">aws_instance.web.id</b> link the pieces together.</p>
-<p>Terraform works out the order: VPC first, then the instance, then the IP.</p>
+<p><b class="mono">module.vpc.public_subnets[0]</b>, <b class="mono">aws_security_group.web.id</b> and <b class="mono">aws_instance.web.id</b> link the pieces together.</p>
+<p>Terraform works out the order for us.</p>
 </div>
 <p class="di-step"><span class="num">3</span>Plan and apply</p>
 <div class="tw di-term um-plan">
@@ -38,28 +38,39 @@
 <div class="vsc-crumb"><p>aws-ugn-meetup-demo › ec2.tf</p></div>
 <div class="tw-body">
 <p><span class="ln">1</span><span class="t-act">resource</span> <span class="t-val">"aws_instance"</span> <span class="t-val">"web"</span> {</p>
-<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span>&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">aws.aws-ugn-meetup</span></p>
-<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">ami</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; = <span class="t-val">"ami-0f3cf53976cd62294"</span></p>
-<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">instance_type</span> = <span class="t-val">"t3.micro"</span></p>
-<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">subnet_id</span>&#160;&#160;&#160;&#160; = <span class="t-id">module.vpc.public_subnets[0]</span></p>
-<p><span class="ln">6</span>}</p>
-<p><span class="ln">7</span>&#160;</p>
-<p><span class="ln">8</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
-<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
-<p><span class="ln">10</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
-<p><span class="ln">11</span>}</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">ami</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"ami-0f3cf53976cd62294"</span></p>
+<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">instance_type</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"t3.micro"</span></p>
+<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">subnet_id</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">module.vpc.public_subnets[0]</span></p>
+<p><span class="ln">6</span>&#160;&#160;<span class="t-flag">vpc_security_group_ids</span>&#160;&#160;&#160;&#160;&#160;&#160;= [<span class="t-id">aws_security_group.web.id</span>]</p>
+<p><span class="ln">7</span>&#160;&#160;<span class="t-flag">associate_public_ip_address</span> = <span class="t-id">true</span></p>
+<p><span class="ln">8</span>&#160;</p>
+<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">user_data</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">file(</span><span class="t-val">"user_data.sh"</span><span class="t-id">)</span></p>
+<p><span class="ln">10</span>&#160;&#160;<span class="t-flag">user_data_replace_on_change</span> = <span class="t-id">true</span></p>
+<p><span class="ln">11</span>&#160;</p>
+<p><span class="ln">12</span>&#160;&#160;<span class="t-flag">tags</span> = {</p>
+<p><span class="ln">13</span>&#160;&#160;&#160;&#160;<span class="t-flag">Name</span> = <span class="t-val">"aws-ugn-meetup-web"</span></p>
+<p><span class="ln">14</span>&#160;&#160;}</p>
+<p><span class="ln">15</span>}</p>
+<p><span class="ln">16</span>&#160;</p>
+<p><span class="ln">17</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">18</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">19</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
+<p><span class="ln">20</span>}</p>
 </div>
 </div>
 <div class="um-notes">
-<div class="um-br" style="top:0px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_instance</b>, named <b>web</b></p></div>
-<div class="um-br" style="top:28px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Use our <b>aws-ugn-meetup</b> provider</p></div>
-<div class="um-br" style="top:56px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Ubuntu 24.04 image (AMI ID, us-east-1)</p></div>
-<div class="um-br" style="top:84px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A small instance size</p></div>
-<div class="um-br" style="top:112px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>In the VPC’s first public subnet</p></div>
-<div class="um-br" style="top:196px; height:112px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
+<div class="um-br" style="top:0px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_instance</b>, named <b>web</b></p></div>
+<div class="um-br" style="top:23px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Our provider, Ubuntu 24.04 (us-east-1), a small size, the first public subnet</p></div>
+<div class="um-br" style="top:115px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Inside our <b>security group</b></p></div>
+<div class="um-br" style="top:138px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP from boot, to download nginx</p></div>
+<div class="um-br" style="top:184px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>Boot script</b>: installs nginx and our page</p></div>
+<div class="um-br" style="top:207px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>New script? Replace the instance</p></div>
+<div class="um-br" style="top:253px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>Name</b> tag, shown in the EC2 console</p></div>
+<div class="um-br" style="top:368px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
 </div>
 </div>
 </div>
 </div>
-<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. AMI IDs are per Region, and this one is for us-east-1. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
+<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. It sits inside the security group we just made, and gets a public IP as it boots. user_data runs a boot script, user_data.sh, on first start: it installs nginx and writes our own welcome page. The public IP from boot is what lets it download nginx. If we change the script, Terraform replaces the instance so the script runs again. AMI IDs are per Region, and this one is for us-east-1. The Name tag is what shows up in the Name column of the EC2 console. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
 </section>
