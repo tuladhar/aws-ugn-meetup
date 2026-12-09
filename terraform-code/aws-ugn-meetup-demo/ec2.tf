@@ -3,6 +3,10 @@ resource "aws_instance" "web" {
   ami           = "ami-0f3cf53976cd62294"
   instance_type = "t3.micro"
   subnet_id     = module.vpc.public_subnets[0]
+
+  tags = {
+    Name = "aws-ugn-meetup-web"
+  }
 }
 
 resource "aws_eip" "web" {
