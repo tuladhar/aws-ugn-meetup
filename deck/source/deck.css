@@ -1000,3 +1000,4 @@ section#aws-console.pattern { justify-content: center; align-items: center; padd
 #visit-app .va-page h3 { font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 40px; font-weight: 700; }
 #visit-app .va-page p { font-size: 22px; line-height: 1.45; }
 #visit-app .va-page u { color: #0000EE; }
+#thanks .qr { zoom: 1.45; }
