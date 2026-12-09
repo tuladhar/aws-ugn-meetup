@@ -69,7 +69,7 @@ def slide_html(sid):
     html = re.sub(r"/_blob/([0-9a-f]{32})", blob, html)
     html = re.sub(r'<x-icon([^>]*?name="([^"]+)"[^>]*)></x-icon>', icon, html)
     html = re.sub(r'<x-icon([^>]*?name="([^"]+)"[^>]*)>', icon, html)
-    if sid not in ("cover", "about"):
+    if sid not in ("cover", "about", "thanks"):
         i = html.rindex("</section>")
         html = html[:i] + WATERMARK + "\n" + html[i:]
     return html

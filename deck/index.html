@@ -854,6 +854,109 @@ section#learn-by-doing.pattern:not(#cover) .pat { filter: none; opacity: 1; }
 .cwf-arrow { align-self: center; font-size: 56px; font-weight: 700; color: #5C4EE5; }
 .cwf-tip { margin-top: 72px; }
 
+/* thanks slide, matches the about slide */
+#thanks .about-text h2 { font-size: 140px; letter-spacing: -3px; line-height: 1; }
+#thanks .th-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #5C4EE5; margin-bottom: 12px; }
+#thanks .th-link { margin-top: 32px; font-size: 28px; }
+
+/* about slide: service cards */
+.ab-svc { display: grid; grid-template-columns: 1fr 1.45fr; gap: 24px; margin-top: 36px; align-items: stretch; }
+.ab-card { background: #FFFFFF; border: 2px solid #E4E1DA; border-top: 6px solid var(--ab-c); border-radius: 16px; padding: 26px 28px; box-shadow: 0 10px 28px rgba(15, 27, 45, 0.08); display: flex; flex-direction: column; gap: 18px; }
+.ab-aws { --ab-c: #FF9900; }
+.ab-tr { --ab-c: #5C4EE5; }
+.ab-head { display: flex; align-items: center; gap: 18px; }
+.ab-ico { flex: none; width: 60px; height: 60px; border-radius: 14px; background: color-mix(in srgb, var(--ab-c) 14%, #FFFFFF); color: var(--ab-c); display: flex; align-items: center; justify-content: center; }
+.ab-ico svg { width: 32px; height: 32px; }
+.ab-aws .ab-ico { color: #B36B00; }
+.ab-head h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.ab-head p { font-size: 22px; color: var(--ink-soft); margin-top: 4px; }
+.ab-lbl { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid #ECE9E3; padding-top: 14px; }
+.ab-logos { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.ab-logos img { height: 38px; width: auto; }
+.ab-logos img[alt="Karja Suchana Kendra"] { height: 52px; }
+.ab-svc { grid-template-columns: 1fr 1.32fr; }
+.ab-head h3 { white-space: nowrap; font-size: 28px; }
+.ab-tags { display: flex; gap: 12px; align-items: center; min-height: 52px; }
+.ab-tags p { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 700; color: #8A5300; background: #FFF3E0; border: 1.5px solid #FFD699; border-radius: 999px; padding: 6px 16px; }
+/* about slide: years as stats, not badges */
+.ab-stats { display: flex; gap: 44px; margin-top: 26px; }
+.ab-stat { display: flex; align-items: center; gap: 14px; padding-left: 18px; border-left: 4px solid #5C4EE5; }
+.ab-stat:first-child { border-left-color: #FF9900; }
+.ab-stat .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -1px; color: var(--ink); }
+.ab-stat .l { font-size: 20px; line-height: 1.2; color: var(--ink-soft); font-weight: 600; }
+
+/* cover: frosted glass panel instead of plain white */
+#cover .strip { background: rgba(251, 250, 246, 0.55); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1.5px solid rgba(255, 255, 255, 0.8); border-radius: 32px; box-shadow: 0 24px 60px rgba(15, 27, 45, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+
+/* aws-console: an illustration of the AWS Management Console */
+#aws-console { justify-content: center; align-items: center; padding: 56px 120px 90px; }
+.cn-win { width: 1600px; border-radius: 18px; overflow: hidden; background: #F2F3F3; box-shadow: 0 30px 80px rgba(15, 27, 45, 0.22); border: 1px solid #D5DBDB; font-family: 'Inter', Arial, sans-serif; }
+.cn-chrome { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; background: #E8E6E1; }
+.cn-chrome .d { width: 14px; height: 14px; border-radius: 50%; }
+.cn-chrome .r { background: #FF5F57; } .cn-chrome .y { background: #FEBC2E; } .cn-chrome .g { background: #28C840; }
+.cn-url { margin-left: 24px; flex: 1; background: #FFFFFF; border-radius: 10px; padding: 7px 18px; font-size: 18px; color: #545B64; }
+.cn-lock { font-size: 14px; margin-right: 8px; }
+.cn-nav { display: flex; align-items: center; gap: 22px; height: 64px; padding: 0 24px; background: #232F3E; color: #FFFFFF; }
+.cn-logo { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -1px; border-bottom: 3px solid #FF9900; line-height: 1; padding-bottom: 2px; }
+.cn-grid { font-size: 26px; color: #D5DBDB; }
+.cn-search { flex: 1; max-width: 620px; background: #0F1B2A; border: 1px solid #687078; border-radius: 8px; padding: 8px 16px; font-size: 19px; color: #AAB7B8; display: flex; }
+.cn-kbd { margin-left: auto; color: #879596; }
+.cn-right { font-size: 19px; font-weight: 600; color: #FFFFFF; }
+.cn-nav .cn-right:first-of-type { margin-left: auto; }
+.cn-body { padding: 28px 32px 34px; }
+.cn-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.cn-h1 { font-size: 34px; font-weight: 700; color: #16191F; margin-right: auto; }
+.cn-btn { font-size: 18px; font-weight: 700; color: #545B64; border: 2px solid #545B64; border-radius: 20px; padding: 6px 18px; background: #FFFFFF; }
+.cn-btn.cn-pri { color: #FFFFFF; background: #EC7211; border-color: #EC7211; }
+.cn-widgets { display: grid; grid-template-columns: 1.6fr 1fr 0.8fr; gap: 20px; }
+.cn-widgets .cn-w:nth-child(4) { grid-column: span 2; }
+.cn-w { background: #FFFFFF; border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0, 28, 36, 0.25); display: flex; flex-direction: column; gap: 12px; }
+.cn-wt { font-size: 22px; font-weight: 700; color: #16191F; border-bottom: 1px solid #EAEDED; padding-bottom: 12px; }
+.cn-svcs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.cn-svc { display: flex; align-items: center; gap: 14px; }
+.cn-svc img { width: 46px; height: 46px; border-radius: 6px; }
+.cn-sn { font-size: 20px; font-weight: 700; color: #0972D3; }
+.cn-sd { font-size: 16px; color: #545B64; }
+.cn-link { font-size: 18px; font-weight: 600; color: #0972D3; }
+.cn-li { font-size: 17px; line-height: 1.35; color: #545B64; }
+.cn-li b { color: #0972D3; }
+.cn-stat { font-size: 34px; font-weight: 700; color: #16191F; line-height: 1; }
+.cn-sl { font-size: 16px; color: #545B64; margin-top: -6px; }
+.cn-bars { display: flex; align-items: flex-end; gap: 18px; height: 110px; padding: 0 8px; }
+.cn-bars span { flex: 1; background: #7D8998; border-radius: 4px 4px 0 0; }
+.cn-bars span:last-child { background: #0972D3; }
+.cn-search { margin-right: auto; }
+section#aws-console.pattern { justify-content: center; align-items: center; padding: 56px 120px 90px; }
+#aws-console .cn-win { position: relative; }
+/* slide 8 script window: solid Tokyo Night window, same as the demo slides */
+.cli-slide .cli-script.di-term { background: #1a1b26; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid #2a2e42; box-shadow: 0 24px 60px rgba(15, 27, 45, 0.28); }
+.cli-slide .cli-script .vsc-tabs { background: #16161e; }
+.cli-slide .cli-script .vsc-tab { background: #1a1b26; }
+.cli-slide .cli-script .tw-body { padding: 10px 40px 20px 0; }
+.cli-slide .cli-script .tw-body p { font-size: 23px; }
+/* review-ci: two rows of three bigger cards */
+#review-ci .rc-flow { grid-template-columns: repeat(3, 1fr); gap: 22px 26px; margin-top: 44px; }
+#review-ci .rc-card { padding: 24px 30px; gap: 12px; }
+#review-ci .rc-card .hc-tag { font-size: 30px; }
+#review-ci .rc-card .hc-tag .num { width: 46px; height: 46px; font-size: 22px; }
+#review-ci .rc-card h3 { font-size: 24px; }
+#review-ci .rc-card p:last-child { font-size: 26px; }
+#review-ci .pains5 { margin-top: 64px; }
+#thanks .about-text h2 { font-size: 104px; white-space: nowrap; }
+#thanks .th-emoji { font-size: 0.85em; }
+#thanks .about-text h2 { font-size: 112px; line-height: 1.02; }
+/* himali.tech chip in CNCF blue */
+#thanks .badge.th-cncf { background: #0086FF; color: #FFFFFF; }
+/* review-ci: each step has its own colour and icon */
+.rc-repo { --c: #24292F; } .rc-branch { --c: #0969DA; } .rc-pr { --c: #1A7F37; }
+.rc-plan { --c: #5C4EE5; } .rc-review { --c: #BC4C00; } .rc-apply { --c: #0E7C66; }
+#review-ci .rc-card { border: 2px solid color-mix(in srgb, var(--c) 35%, #FFFFFF); border-top: 8px solid var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, #FFFFFF) 0%, #FFFFFF 60%); }
+#review-ci .rc-card .hc-tag { color: var(--c); }
+#review-ci .rc-card .hc-tag .num { background: var(--c); }
+#review-ci .rc-ico { margin-left: auto; width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--c) 13%, #FFFFFF); color: var(--c); display: flex; align-items: center; justify-content: center; }
+#review-ci .rc-ico svg { width: 30px; height: 30px; }
+#review-ci .rc-card .hc-tag { width: 100%; }
+
 
 /* ---- player ---- */
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
@@ -931,11 +1034,22 @@ body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.spea
 <div class="badges">
 <p class="badge k8s">Kubestronaut</p>
 <p class="badge aws">AWS Certified Professional</p>
-<p class="badge yrs">8+ Years</p>
 </div>
-<div class="cards c2">
-<div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><h3>Hands-on Consulting</h3><p>AWS migration and modernisation</p></div>
-<div class="card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3>Corporate training</h3><p>DevOps and Kubernetes</p></div>
+<div class="ab-stats">
+<div class="ab-stat"><p class="n">8+</p><p class="l">Years using<br>AWS</p></div>
+<div class="ab-stat"><p class="n">10+</p><p class="l">Years in<br>DevOps/SRE</p></div>
+</div>
+<div class="ab-svc">
+<div class="ab-card ab-aws">
+<div class="ab-head"><span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></span><div><h3>Hands-on Consulting</h3><p>For teams on AWS</p></div></div>
+<p class="ab-lbl">Focus areas</p>
+<div class="ab-tags"><p>Migration</p><p>Modernisation</p></div>
+</div>
+<div class="ab-card ab-tr">
+<div class="ab-head"><span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><div><h3>Corporate Training</h3><p>DevOps and Kubernetes</p></div></div>
+<p class="ab-lbl">Trained teams at</p>
+<div class="ab-logos"><img src="images/clients/fonepay.png" alt="Fonepay"><img src="images/clients/kska.png" alt="Karja Suchana Kendra"><img src="images/clients/datahub.png" alt="DataHub"><img src="images/clients/genese.png" alt="Genese"></div>
+</div>
 </div>
 </div>
 <div class="qr">
@@ -955,54 +1069,54 @@ body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.spea
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
-<section id="app-example" class="light" style="justify-content:center; padding-top:80px; padding-bottom:72px">
-<h2>Simple 3-tier web application</h2>
-<div class="ex">
-<div class="ex-diagram">
-<div class="r53 in" style="--i:0"><p><b>Route 53</b> · aws-ugn-meetup.purutuladhar.com → A record → public IP<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×7</b></span></p></div>
-<x-shape kind="arrow-down" class="down"></x-shape>
-<div class="vpc in" style="--i:1">
-<div class="vpc-head"><p class="lbl">VPC<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×6</b></span></p><p class="chip hot">Internet gateway<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p></div>
-<div class="subnets">
-<div class="subnet">
-<p class="lbl">Public subnet<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p>
-<div class="sg">
-<p class="lbl" style="color:var(--purple)">Security group<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×8</b></span></p>
-<div class="row"><p class="chip tf">EC2 instance<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×15</b></span></p><p class="chip hot">Public IP<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p></div>
+<section id="aws-console" class="pattern">
+<div class="pat"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
+<div class="cn-win">
+<div class="cn-chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="cn-url"><span class="cn-lock">🔒</span>console.aws.amazon.com/console/home?region=us-east-1</p></div>
+<div class="cn-nav">
+<p class="cn-logo">aws</p>
+<p class="cn-grid">▦</p>
+<p class="cn-search">🔍&#160;&#160;Search<span class="cn-kbd">[Alt+S]</span></p>
+<p class="cn-right">N. Virginia ▾</p>
+<p class="cn-right">aws-ugn-meetup ▾</p>
 </div>
-<div class="row" style="display:flex"><p class="chip">NAT gateway<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×6</b></span></p></div>
+<div class="cn-body">
+<div class="cn-head"><p class="cn-h1">Console Home</p><p class="cn-btn">Reset to default layout</p><p class="cn-btn cn-pri">+ Add widgets</p></div>
+<div class="cn-widgets">
+<div class="cn-w cn-w2">
+<p class="cn-wt">Recently visited</p>
+<div class="cn-svcs">
+<div class="cn-svc"><img src="images/aws/ec2.svg" alt=""><div><p class="cn-sn">EC2</p><p class="cn-sd">Virtual servers in the cloud</p></div></div>
+<div class="cn-svc"><img src="images/aws/vpc.svg" alt=""><div><p class="cn-sn">VPC</p><p class="cn-sd">Isolated cloud resources</p></div></div>
+<div class="cn-svc"><img src="images/aws/rds.svg" alt=""><div><p class="cn-sn">RDS</p><p class="cn-sd">Managed relational database</p></div></div>
+<div class="cn-svc"><img src="images/aws/route53.svg" alt=""><div><p class="cn-sn">Route 53</p><p class="cn-sd">Scalable DNS and domain names</p></div></div>
 </div>
-<div class="subnet priv">
-<p class="lbl">Private subnet<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p>
-<div class="row" style="display:flex"><p class="chip tf">Database<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×20</b></span></p></div>
-<p class="small">Reaches the internet through the NAT gateway</p>
+<p class="cn-link">View all services</p>
+</div>
+<div class="cn-w">
+<p class="cn-wt">Welcome to AWS</p>
+<p class="cn-li"><b>Getting started with AWS</b><br>Learn the fundamentals and find useful information.</p>
+<p class="cn-li"><b>Training and certification</b><br>Learn from AWS experts and advance your skills.</p>
+</div>
+<div class="cn-w">
+<p class="cn-wt">AWS Health</p>
+<p class="cn-stat">0</p><p class="cn-sl">Open issues</p>
+<p class="cn-stat">0</p><p class="cn-sl">Scheduled changes</p>
+</div>
+<div class="cn-w cn-w2">
+<p class="cn-wt">Cost and usage</p>
+<div class="cn-bars"><span style="height:38%"></span><span style="height:52%"></span><span style="height:45%"></span><span style="height:70%"></span><span style="height:64%"></span><span style="height:88%"></span></div>
+</div>
+<div class="cn-w">
+<p class="cn-wt">Build a solution</p>
+<p class="cn-link">Launch a virtual machine</p>
+<p class="cn-link">Build a web app</p>
+<p class="cn-link">Register a domain</p>
 </div>
 </div>
 </div>
 </div>
-<div class="ex-list">
-<p class="lbl">Infrastructure "resources"</p>
-<ol>
-<li>VPC</li>
-<li>Subnets</li>
-<li>Internet gateway</li>
-<li>NAT gateway</li>
-<li>Security group</li>
-<li>EC2 instance</li>
-<li>Database</li>
-<li>Public IP</li>
-<li>Route 53 record</li>
-</ol>
-</div>
-</div>
-<div class="pains5" data-label="Problem with clicking" style="visibility:hidden" aria-hidden="true">
-<div><p class="k">Repeatability</p><p class="q">Can you recreate it, exactly?</p></div>
-<div><p class="k">Consistency</p><p class="q">Do same for dev, staging and prod</p></div>
-<div><p class="k">Reviewability</p><p class="q">Who checked it before it went live?</p></div>
-<div><p class="k">Accountability</p><p class="q">Who changed what, and when?</p></div>
-<div><p class="k">Guarding change</p><p class="q">What stops one wrong click in production?</p></div>
-</div>
-<aside>Make it concrete. You just want one simple app online at aws-ugn-meetup.purutuladhar.com. Count what has to exist first: VPC, subnets, internet gateway, NAT gateway, security group, the EC2 instance, a public IP, and a Route 53 record pointing the domain at that IP. Each is a different console screen, and they depend on each other in a set order. Now do it all again for staging, and keep both the same.</aside>
+<aside>This is the AWS Management Console. Everyone here has seen it. This is where lots of clicking happens: pick a service, fill in a form, click next, click create. Hold that thought.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -1053,7 +1167,7 @@ body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.spea
 <div><p class="k">Accountability</p><p class="q">Who changed what, and when?</p></div>
 <div><p class="k">Guarding change</p><p class="q">What stops one wrong click in production?</p></div>
 </div>
-<aside>Same app, now ask the hard questions. Can you recreate it, exactly? Do same for dev, staging and prod Who checked it before it went live? Who changed what, and when? What stops one wrong click in production? Clicking in the console answers none of these.</aside>
+<aside>Make it concrete. You just want one simple app online at aws-ugn-meetup.purutuladhar.com: a VPC, subnets, an internet gateway, a NAT gateway, a security group, an EC2 instance, a public IP, and a Route 53 record. Each is a different console screen. Now ask the hard questions. Can you recreate it, exactly? Can you do the same for dev, staging and prod? Who checked it before it went live? Who changed what, and when? What stops one wrong click in production? Clicking in the console answers none of these.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -1174,10 +1288,10 @@ body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.spea
 </div>
 </div>
 <div class="cli-fg">
-<div class="tw vsc cli-script">
-<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">deploy.sh — myawesomeapp</p></div>
+<div class="tw vsc di-term cli-script">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">deploy.sh — aws-ugn-meetup</p></div>
 <div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico">$</span>deploy.sh<span class="vsc-x">×</span></p></div>
-<div class="vsc-crumb"><p>myawesomeapp › deploy.sh</p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup › deploy.sh</p></div>
 <div class="tw-body">
 <p><span class="ln">1</span><span class="t-c">#!/usr/bin/env bash</span></p>
 <p><span class="ln">2</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-vpc</span> <span class="t-flag">--cidr-block</span> <span class="t-val">10.0.0.0/16</span></p>
@@ -1194,7 +1308,6 @@ body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.spea
 <p><span class="ln">13</span><span class="t-cmd">aws</span> <span class="t-svc">route53</span> <span class="t-act">change-resource-record-sets</span> <span class="t-flag">--hosted-zone-id</span> <span class="t-id">Z0Q9</span> <span class="t-flag">--change-batch</span> <span class="t-val">file://a.json</span></p>
 <p><span class="ln">14</span><span class="t-c"># plus route tables: create-route-table, create-route, associate-route-table…</span></p>
 </div>
-<div class="vsc-status"><p><span>⎇ main</span><span>⊗ 0 ⚠ 0</span></p><p><span>Ln 14, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span>LF</span><span>Shell Script</span></p></div>
 </div>
 <div class="pains5 pains4" data-label="Problem with scripts">
 <div><p class="k">No idempotency</p><p class="q">Run it twice: an error, or duplicates?</p></div>
@@ -1431,6 +1544,28 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 </div>
 </div>
 <aside>Here’s how Terraform works. On your laptop you write .tf files: main.tf describes your resources, and provider.tf sets up an AWS provider with the alias “dev”, using the “dev” profile. The VPC says provider = aws.dev, which is the dotted link: it’s created with that provider. That profile lives in ~/.aws/config, the same place the AWS CLI reads it from. You run the Terraform CLI in your terminal. It reads your .tf files and uses that profile’s credentials to talk to your AWS account. terraform plan previews what will change, and terraform apply creates it. Terraform calls the AWS APIs and your resources appear in the cloud. Then it writes what it created to a state file, terraform.tfstate, on your laptop. Next time, it compares your code with the state, so running apply twice doesn’t create duplicates: that’s idempotency.</aside>
+<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
+</section>
+
+<section id="hcl" class="light">
+<h2>Terraform speaks <span class="tf-purple">HCL</span></h2>
+<p class="lede hc-lede">The HashiCorp Configuration Language: simple blocks of <b>key = value</b>, in files ending in <b>.tf</b>, built to be read by humans.</p>
+<div class="tw vsc di-term hc-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">ec2.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>ec2.tf<span class="vsc-x">×</span></p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="hc-k1">resource</span> <span class="hc-k2">"aws_instance"</span> <span class="hc-k3">"web"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="hc-k4">instance_type</span> = <span class="t-val">"t3.micro"</span></p>
+<p><span class="ln">3</span>}</p>
+</div>
+</div>
+<div class="hc-cards">
+<div class="hc-card"><p class="hc-tag"><span class="num">1</span>Block type</p><h3 class="hc-k1">resource</h3><p>Something to create</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">2</span>Resource type</p><h3 class="hc-k2">"aws_instance"</h3><p>What kind, from the AWS provider</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">3</span>Name</p><h3 class="hc-k3">"web"</h3><p>Your label, to refer to it later</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">4</span>Arguments</p><h3 class="hc-k4">instance_type</h3><p>Its settings, as key = value</p></div>
+</div>
+<aside>Before we write any code, here’s what it looks like. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block left to right: resource is the block type, something to create. aws_instance is the kind of thing, from the AWS provider. web is our own name for it, so we can refer to it later. And inside are its settings, as key = value. Every block we write today follows this same shape; this one is from the demo’s ec2.tf.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -1871,25 +2006,17 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
-<section id="hcl" class="light">
-<h2>Terraform speaks <span class="tf-purple">HCL</span></h2>
-<p class="lede hc-lede">The HashiCorp Configuration Language: simple blocks of <b>key = value</b>, in files ending in <b>.tf</b>, built to be read by humans.</p>
-<div class="tw vsc di-term hc-win">
-<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">ec2.tf — aws-ugn-meetup-demo</p></div>
-<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>ec2.tf<span class="vsc-x">×</span></p></div>
-<div class="tw-body">
-<p><span class="ln">1</span><span class="hc-k1">resource</span> <span class="hc-k2">"aws_instance"</span> <span class="hc-k3">"web"</span> {</p>
-<p><span class="ln">2</span>&#160;&#160;<span class="hc-k4">instance_type</span> = <span class="t-val">"t3.micro"</span></p>
-<p><span class="ln">3</span>}</p>
+<section id="core-workflow" class="light">
+<h2>The core <span class="tf-purple">Terraform</span> workflow</h2>
+<div class="cwf">
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">1</span>Initialize</p><h3 class="hc-k1">terraform init</h3><p>Downloads the AWS provider and any modules.</p></div>
+<p class="cwf-arrow" aria-hidden="true">→</p>
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">2</span>Plan</p><h3 class="hc-k1">terraform plan</h3><p>Previews the changes, without touching anything.</p></div>
+<p class="cwf-arrow" aria-hidden="true">→</p>
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">3</span>Apply</p><h3 class="hc-k1">terraform apply</h3><p>Creates or changes the resources in your AWS account.</p></div>
 </div>
-</div>
-<div class="hc-cards">
-<div class="hc-card"><p class="hc-tag"><span class="num">1</span>Block type</p><h3 class="hc-k1">resource</h3><p>Something to create</p></div>
-<div class="hc-card"><p class="hc-tag"><span class="num">2</span>Resource type</p><h3 class="hc-k2">"aws_instance"</h3><p>What kind, from the AWS provider</p></div>
-<div class="hc-card"><p class="hc-tag"><span class="num">3</span>Name</p><h3 class="hc-k3">"web"</h3><p>Your label, to refer to it later</p></div>
-<div class="hc-card"><p class="hc-tag"><span class="num">4</span>Arguments</p><h3 class="hc-k4">instance_type</h3><p>Its settings, as key = value</p></div>
-</div>
-<aside>Let’s look back at what we just wrote. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block from our ec2.tf left to right: resource is the block type, something to create. aws_instance is the kind of thing, from the AWS provider. web is our own name for it, the one we used in aws_instance.web.id. And inside are its settings, as key = value. Every block we wrote today follows this same shape.</aside>
+<p class="di-step cwf-tip"><span class="num tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Init once. Then plan and apply, every time you change the code.</p>
+<aside>Three commands, the ones we just used. Init downloads the AWS provider and any modules. Plan shows what will change, without touching anything. Apply makes the changes in your AWS account. You init once per project, then loop plan and apply as the code changes.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -1944,12 +2071,12 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <section id="review-ci" class="light">
 <h2>How modern teams run <span class="tf-purple">Terraform</span></h2>
 <div class="rc-flow">
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">0</span>GitHub repo</p><p>Put the Terraform code in a GitHub repository</p></div>
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">1</span>Change</p><p>Edit the .tf code on a branch</p></div>
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">2</span>Pull request</p><p>Open a PR on GitHub</p></div>
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">3</span>CI plans</p><h3 class="hc-k1">terraform plan</h3><p>Posted on the PR</p></div>
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">4</span>Review</p><p>A teammate reads the plan and approves</p></div>
-<div class="hc-card rc-card"><p class="hc-tag"><span class="num">5</span>CI applies</p><h3 class="hc-k1">terraform apply</h3><p>Runs on merge</p></div>
+<div class="hc-card rc-card rc-repo"><p class="hc-tag"><span class="num">0</span>GitHub repo<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span></p><p>Put the Terraform code in a GitHub repository</p></div>
+<div class="hc-card rc-card rc-branch"><p class="hc-tag"><span class="num">1</span>Change<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span></p><p>Edit the .tf code on a branch</p></div>
+<div class="hc-card rc-card rc-pr"><p class="hc-tag"><span class="num">2</span>Pull request<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></span></p><p>Open a PR on GitHub</p></div>
+<div class="hc-card rc-card rc-plan"><p class="hc-tag"><span class="num">3</span>CI plans<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></p><h3 class="hc-k1">terraform plan</h3><p>Posted on the PR</p></div>
+<div class="hc-card rc-card rc-review"><p class="hc-tag"><span class="num">4</span>Review<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span></p><p>A teammate reads the plan and approves</p></div>
+<div class="hc-card rc-card rc-apply"><p class="hc-tag"><span class="num">5</span>CI applies<span class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></p><h3 class="hc-k1">terraform apply</h3><p>Runs on merge</p></div>
 </div>
 <div class="pains5 solved" data-label="Solved">
 <div><p class="k">Repeatability</p><p class="q">Recreate it exactly, from code</p></div>
@@ -1962,33 +2089,26 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
-<section id="core-workflow" class="light">
-<h2>The core <span class="tf-purple">Terraform</span> workflow</h2>
-<div class="cwf">
-<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">1</span>Initialize</p><h3 class="hc-k1">terraform init</h3><p>Downloads the AWS provider and any modules.</p></div>
-<p class="cwf-arrow" aria-hidden="true">→</p>
-<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">2</span>Plan</p><h3 class="hc-k1">terraform plan</h3><p>Previews the changes, without touching anything.</p></div>
-<p class="cwf-arrow" aria-hidden="true">→</p>
-<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">3</span>Apply</p><h3 class="hc-k1">terraform apply</h3><p>Creates or changes the resources in your AWS account.</p></div>
+<section id="thanks" class="pattern about2">
+<div class="pat"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
+<div class="strip about-strip">
+<div class="about-text">
+<p class="th-eyebrow">Questions?</p>
+<h2>Thank <span class="tf-purple">you</span><br>very much <span class="th-emoji">🙏</span></h2>
+<p class="role">Let’s connect, and happy to take any questions!</p>
+<div class="badges">
+<p class="badge th-cncf">himali.tech</p>
+<p class="badge yrs">purutuladhar.com</p>
 </div>
-<p class="di-step cwf-tip"><span class="num tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Init once. Then plan and apply, every time you change the code.</p>
-<aside>Three commands, the ones we just used. Init downloads the AWS provider and any modules. Plan shows what will change, without touching anything. Apply makes the changes in your AWS account. You init once per project, then loop plan and apply as the code changes.</aside>
-<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
-</section>
-
-<section id="thanks" class="dark cover">
-<div class="cover-text">
-<p class="eyebrow">Questions?</p>
-<h1 style="font-size:120px">Thank you.</h1>
-<p class="sub">From Cloud to Code · AWS User Group Nepal · 10 December 2026</p>
-<div>
-<p class="who">Puru Tuladhar</p>
-<p class="who-role">purutuladhar.com</p>
+<p class="it-link th-link"><a href="https://github.com/tuladhar/aws-ugn-meetup" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>github.com/tuladhar/aws-ugn-meetup</a></p>
+</div>
+<div class="qr">
+<img src="images/linkedin-qr.svg" alt="QR code linking to linkedin.com/in/ptuladhar3">
+<p class="qr-cap">Connect on LinkedIn</p>
+<p class="qr-url">linkedin.com/in/ptuladhar3</p>
 </div>
 </div>
-<img src="images/headshot.png" alt="Puru Tuladhar wearing a black cap, glasses and a black polo shirt against a blue background">
-<aside>Thank the organizers, AWS User Group Nepal and Ycoteck, and the Session 1 speaker. Open the floor for Q&amp;A.</aside>
-<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p>Terraform on AWS by Puru Tuladhar</p></div>
+<aside>Thank the organizers, AWS User Group Nepal and Ycoteck, and the Session 1 speaker. All the code is at github.com/tuladhar/aws-ugn-meetup, and you can connect on LinkedIn with the QR code. Open the floor for Q&amp;A.</aside>
 </section>
 
 </div></div>

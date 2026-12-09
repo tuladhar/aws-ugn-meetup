@@ -16,5 +16,5 @@
 <div class="hc-card"><p class="hc-tag"><span class="num">3</span>Name</p><h3 class="hc-k3">"web"</h3><p>Your label, to refer to it later</p></div>
 <div class="hc-card"><p class="hc-tag"><span class="num">4</span>Arguments</p><h3 class="hc-k4">instance_type</h3><p>Its settings, as key = value</p></div>
 </div>
-<aside>Let’s look back at what we just wrote. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block from our ec2.tf left to right: resource is the block type, something to create. aws_instance is the kind of thing, from the AWS provider. web is our own name for it, the one we used in aws_instance.web.id. And inside are its settings, as key = value. Every block we wrote today follows this same shape.</aside>
+<aside>Before we write any code, here’s what it looks like. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block left to right: resource is the block type, something to create. aws_instance is the kind of thing, from the AWS provider. web is our own name for it, so we can refer to it later. And inside are its settings, as key = value. Every block we write today follows this same shape; this one is from the demo’s ec2.tf.</aside>
 </section>

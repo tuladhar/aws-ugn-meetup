@@ -48,10 +48,10 @@
 </div>
 </div>
 <div class="cli-fg">
-<div class="tw vsc cli-script">
-<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">deploy.sh — myawesomeapp</p></div>
+<div class="tw vsc di-term cli-script">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">deploy.sh — aws-ugn-meetup</p></div>
 <div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico">$</span>deploy.sh<span class="vsc-x">×</span></p></div>
-<div class="vsc-crumb"><p>myawesomeapp › deploy.sh</p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup › deploy.sh</p></div>
 <div class="tw-body">
 <p><span class="ln">1</span><span class="t-c">#!/usr/bin/env bash</span></p>
 <p><span class="ln">2</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-vpc</span> <span class="t-flag">--cidr-block</span> <span class="t-val">10.0.0.0/16</span></p>
@@ -68,7 +68,6 @@
 <p><span class="ln">13</span><span class="t-cmd">aws</span> <span class="t-svc">route53</span> <span class="t-act">change-resource-record-sets</span> <span class="t-flag">--hosted-zone-id</span> <span class="t-id">Z0Q9</span> <span class="t-flag">--change-batch</span> <span class="t-val">file://a.json</span></p>
 <p><span class="ln">14</span><span class="t-c"># plus route tables: create-route-table, create-route, associate-route-table…</span></p>
 </div>
-<div class="vsc-status"><p><span>⎇ main</span><span>⊗ 0 ⚠ 0</span></p><p><span>Ln 14, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span>LF</span><span>Shell Script</span></p></div>
 </div>
 <div class="pains5 pains4" data-label="Problem with scripts">
 <div><p class="k">No idempotency</p><p class="q">Run it twice: an error, or duplicates?</p></div>
