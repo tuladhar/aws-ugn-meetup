@@ -17,8 +17,8 @@ It builds a small web app, `myawesomeapp`, from code:
 aws configure
 
 # 2. Get the code
-git clone https://github.com/tuladhar/from-cloud-to-code.git
-cd from-cloud-to-code/myawesomeapp
+git clone https://github.com/tuladhar/aws-ugn-meetup.git
+cd aws-ugn-meetup/terraform-code/myawesomeapp
 
 # 3. Init, plan, apply
 terraform init
