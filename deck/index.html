@@ -2509,10 +2509,7 @@ Save as PDF: print (<kbd>⌘P</kbd>), destination “Save as PDF”, background 
   } else {
     fit();
     window.addEventListener('resize', fit);
-    stage.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
-      go(e.clientX > window.innerWidth / 3 ? cur + 1 : cur - 1);
-    });
+    // no click-to-advance: clicks and drags select text, so it can be copied. Use the arrow keys.
     var tx = null;
     window.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
     window.addEventListener('touchend', function (e) {
