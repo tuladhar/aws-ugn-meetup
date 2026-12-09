@@ -1,18 +1,20 @@
 <section id="hcl" class="light">
-<p class="eyebrow">Infrastructure as code means writing code</p>
-<h2>Terraform speaks HCL, in files ending in .tf</h2>
-<p class="lede" style="margin-top:20px">HCL is the HashiCorp Configuration Language: simple blocks of <b>key = value</b>, built to be read by humans.</p>
-<div class="code-block hcl-code">
-<p class="c-c"># main.tf</p>
-<p><span class="t-block">resource</span> <span class="t-type">"aws_vpc"</span> <span class="t-name">"main"</span> {</p>
-<p>&#160;&#160;<span class="t-arg">cidr_block</span> = "10.0.0.0/16"</p>
-<p>}</p>
+<h2>Terraform speaks <span class="tf-purple">HCL</span></h2>
+<p class="lede hc-lede">The HashiCorp Configuration Language: simple blocks of <b>key = value</b>, in files ending in <b>.tf</b>, built to be read by humans.</p>
+<div class="tw vsc di-term hc-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">ec2.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>ec2.tf<span class="vsc-x">×</span></p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="hc-k1">resource</span> <span class="hc-k2">"aws_instance"</span> <span class="hc-k3">"web"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="hc-k4">instance_type</span> = <span class="t-val">"t3.micro"</span></p>
+<p><span class="ln">3</span>}</p>
 </div>
-<div class="cards c4 anat" style="margin-top:32px">
-<div class="card in" style="--i:0"><p class="tag">1 · Block type</p><h3 class="k1">resource</h3><p>Something to create</p></div>
-<div class="card in" style="--i:1"><p class="tag">2 · Resource type</p><h3 class="k2">"aws_vpc"</h3><p>What kind, from the AWS provider</p></div>
-<div class="card in" style="--i:2"><p class="tag">3 · Name</p><h3 class="k3">"main"</h3><p>Your label, to refer to it later</p></div>
-<div class="card in" style="--i:3"><p class="tag">4 · Arguments</p><h3 class="k4">cidr_block</h3><p>Its settings, as key = value</p></div>
 </div>
-<aside>Infrastructure as code means we write code. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block left to right: resource is the block type, aws_vpc is the kind of thing, from the AWS provider; main is our own name for it; and inside are its settings as key = value. That’s a VPC, in three lines.</aside>
+<div class="hc-cards">
+<div class="hc-card"><p class="hc-tag"><span class="num">1</span>Block type</p><h3 class="hc-k1">resource</h3><p>Something to create</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">2</span>Resource type</p><h3 class="hc-k2">"aws_instance"</h3><p>What kind, from the AWS provider</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">3</span>Name</p><h3 class="hc-k3">"web"</h3><p>Your label, to refer to it later</p></div>
+<div class="hc-card"><p class="hc-tag"><span class="num">4</span>Arguments</p><h3 class="hc-k4">instance_type</h3><p>Its settings, as key = value</p></div>
+</div>
+<aside>Before we write any code, here’s what it looks like. Terraform uses HCL, the HashiCorp Configuration Language, and the files end in .tf. Read this block left to right: resource is the block type, something to create. aws_instance is the kind of thing, from the AWS provider. web is our own name for it, so we can refer to it later. And inside are its settings, as key = value. Every block we write today follows this same shape; this one is from the demo’s ec2.tf.</aside>
 </section>

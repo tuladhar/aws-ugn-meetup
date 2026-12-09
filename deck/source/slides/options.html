@@ -1,11 +1,19 @@
 <section id="options" class="light">
-<p class="eyebrow">So what are our options?</p>
-<h2>Two ways to write AWS infrastructure as code</h2>
-<div class="cards c2">
-<div class="card in" style="--i:0"><h3>CloudFormation</h3><p class="what">YAML / JSON templates</p><ul><li>AWS’s own IaC service</li><li>Built into every AWS account</li></ul></div>
-<div class="card pick in" style="--i:1"><h3>Terraform</h3><p class="what">HCL</p><ul><li>The de facto industry-standard IaC tool</li><li>Works with AWS and many other providers</li></ul></div>
+<h2>Ways of writing IaC in AWS</h2>
+<div class="cards c2 opt-cards">
+<div class="card opt cfn in" style="--i:0"><div class="opt-head"><span class="opt-ico cfn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><h3>CloudFormation</h3></div>
+<div class="opt-row"><p class="opt-k">Works with</p><p class="opt-v"><span>AWS only</span></p></div>
+<div class="opt-row"><p class="opt-k">Language</p><p class="opt-v"><span>YAML or JSON templates</span></p></div>
+<div class="opt-row"><p class="opt-k">Ecosystem</p><p class="opt-v"><span>AWS resource types</span></p></div>
+<div class="opt-row"><p class="opt-k">Adoption</p><p class="opt-v"><span>Mostly AWS-only teams</span></p></div>
 </div>
-<div class="spacer"></div>
-<p class="bridge">Now we know why infrastructure as code matters. So which one should you learn?</p>
-<aside>Alright, now we know why infrastructure as code is important. What are our options on AWS? CloudFormation is AWS’s own service, built into every account. Terraform is the de facto industry-standard IaC tool.</aside>
+<div class="card opt tf in" style="--i:1"><div class="opt-head"><span class="opt-ico tf-ico" aria-hidden="true"><img src="images/terraform-logo.png" alt=""></span><h3>Terraform</h3></div>
+<div class="opt-row"><p class="opt-k">Works with</p><p class="opt-v"><span>AWS, Azure, Google Cloud, Cloudflare, GitHub, Kubernetes…</span></p></div>
+<div class="opt-row"><p class="opt-k">Language</p><p class="opt-v"><span>HCL, with variables, loops and modules</span></p></div>
+<div class="opt-row"><p class="opt-k">Ecosystem</p><p class="opt-v"><span>Thousands of providers and ready-made modules</span></p></div>
+<div class="opt-row"><p class="opt-k">Adoption</p><p class="opt-v"><span>The de facto industry standard</span></p></div>
+</div>
+</div>
+<p class="opt-also"><span class="opt-also-k">Also</span><span class="opt-chip"><b>AWS CDK</b> · TypeScript, Python, Java…</span><span class="opt-chip"><b>Pulumi</b> · TypeScript, Python, Go…</span></p>
+<aside>Alright, now we know why infrastructure as code is important. What are our options on AWS? There are also the AWS CDK, which lets you write TypeScript or Python and turns it into CloudFormation, and Pulumi, which uses general-purpose languages too. CloudFormation is AWS’s own service, built into every account. Terraform is the de facto industry-standard IaC tool.</aside>
 </section>

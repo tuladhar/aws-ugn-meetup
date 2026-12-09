@@ -1,0 +1,72 @@
+<section id="use-modules" class="light">
+<h2>Add the VPC with a <span class="tf-purple">module</span></h2>
+<div class="um">
+<div class="um-left">
+<p class="di-step"><span class="num">1</span>Create vpc.tf</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">vpc.tf</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>Don’t start from scratch</p>
+<div class="um-reg">
+<p class="um-reg-h"><img src="images/terraform-logo.png" alt="">Terraform Registry</p>
+<p>Ready-made modules for VPC, EKS, RDS, S3 and more, maintained by the community.</p>
+<p class="it-link um-link"><a href="https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest" target="_blank" rel="noopener"><x-icon name="Link"></x-icon>registry.terraform.io</a></p>
+</div>
+<p class="di-step"><span class="num">3</span>Init, plan and apply</p>
+<div class="tw di-term um-plan">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">init</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">plan</span></p>
+<p><span class="di-ok">Plan: 19 to add</span><span class="it-out">, 0 to change, 0 to destroy.</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+<p><span class="di-ok">Apply complete! Resources: 19 added,</span></p>
+<p><span class="di-ok">0 changed, 0 destroyed.</span></p>
+</div>
+</div>
+</div>
+<div class="um-right">
+<p class="di-step"><span class="num">2</span>Add a module block named “vpc”</p>
+<div class="um-code">
+<div class="tw vsc di-term um-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">vpc.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>vpc.tf<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup-demo › vpc.tf</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-act">module</span> <span class="t-val">"vpc"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">source</span>&#160;&#160;= <span class="t-val">"terraform-aws-modules/vpc/aws"</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">version</span> = <span class="t-val">"~&gt; 6.0"</span></p>
+<p><span class="ln">4</span>&#160;</p>
+<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">providers</span> = {</p>
+<p><span class="ln">6</span>&#160;&#160;&#160;&#160;<span class="t-flag">aws</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">7</span>&#160;&#160;}</p>
+<p><span class="ln">8</span>&#160;</p>
+<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">name</span> = <span class="t-val">"aws-ugn-meetup"</span></p>
+<p><span class="ln">10</span>&#160;&#160;<span class="t-flag">cidr</span> = <span class="t-val">"10.0.0.0/16"</span></p>
+<p><span class="ln">11</span>&#160;</p>
+<p><span class="ln">12</span>&#160;&#160;<span class="t-flag">azs</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; = [<span class="t-val">"us-east-1a"</span>, <span class="t-val">"us-east-1b"</span>]</p>
+<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">public_subnets</span>&#160;&#160;= [<span class="t-val">"10.0.1.0/24"</span>, <span class="t-val">"10.0.2.0/24"</span>]</p>
+<p><span class="ln">14</span>&#160;&#160;<span class="t-flag">private_subnets</span> = [<span class="t-val">"10.0.11.0/24"</span>, <span class="t-val">"10.0.12.0/24"</span>]</p>
+<p><span class="ln">15</span>&#160;</p>
+<p><span class="ln">16</span>&#160;&#160;<span class="t-flag">enable_nat_gateway</span> = <span class="t-cmd">true</span></p>
+<p><span class="ln">17</span>&#160;&#160;<span class="t-flag">single_nat_gateway</span> = <span class="t-cmd">true</span></p>
+<p><span class="ln">18</span>}</p>
+</div>
+</div>
+<div class="um-notes">
+<div class="um-br" style="top:0px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A module block, named <b>vpc</b></p></div>
+<div class="um-br" style="top:28px; height:56px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>From the Terraform Registry, v6</p></div>
+<div class="um-br" style="top:112px; height:84px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Use our <b>aws-ugn-meetup</b> provider</p></div>
+<div class="um-br" style="top:224px; height:56px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>The VPC’s name and IP range</p></div>
+<div class="um-br" style="top:308px; height:84px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>2 public + 2 private subnets, across 2 AZs</p></div>
+<div class="um-br" style="top:420px; height:56px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>One NAT gateway for the private subnets</p></div>
+</div>
+</div>
+</div>
+</div>
+<aside>Now the VPC. Step one: create vpc.tf. Step two: add a module block and call it vpc. Walk the braces on the right: the first two lines say where the module comes from, the Terraform Registry, and pin the major version. The providers block tells it to use our aws-ugn-meetup provider, the one with our profile. Then the VPC’s name and IP range, two public and two private subnets across two availability zones, and one NAT gateway so the private subnets can reach the internet. Tip: we didn’t write any of the VPC internals ourselves. The Terraform Registry has thousands of ready-made modules like this, maintained by the community. Step three: run terraform init, which now also downloads the VPC module, then terraform plan, then terraform apply and type yes. Plan says 19 to add, and apply creates them: this one block creates 19 resources: the VPC, four subnets, the internet gateway, a NAT gateway with its Elastic IP, and all the route tables.</aside>
+</section>

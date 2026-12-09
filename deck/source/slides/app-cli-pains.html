@@ -1,0 +1,84 @@
+<section id="app-cli-pains" class="light cli-slide">
+<div class="blurbg" aria-hidden="true">
+<h2>Simple 3-tier web application</h2>
+<div class="ex">
+<div class="ex-diagram">
+<div class="r53 in" style="--i:0"><p><b>Route 53</b> · aws-ugn-meetup.purutuladhar.com → A record → public IP<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×7</b></span></p></div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="vpc in" style="--i:1">
+<div class="vpc-head"><p class="lbl">VPC<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×6</b></span></p><p class="chip hot">Internet gateway<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p></div>
+<div class="subnets">
+<div class="subnet">
+<p class="lbl">Public subnet<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p>
+<div class="sg">
+<p class="lbl" style="color:var(--purple)">Security group<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×8</b></span></p>
+<div class="row"><p class="chip tf">EC2 instance<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×15</b></span></p><p class="chip hot">Public IP<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p></div>
+</div>
+<div class="row" style="display:flex"><p class="chip">NAT gateway<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×6</b></span></p></div>
+</div>
+<div class="subnet priv">
+<p class="lbl">Private subnet<span class="clk inl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×5</b></span></p>
+<div class="row" style="display:flex"><p class="chip tf">Database<span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.4 20.4 L11.4 14 L17.6 14 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.6" stroke-linejoin="round"/></svg><b>×20</b></span></p></div>
+<p class="small">Reaches the internet through the NAT gateway</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ex-list">
+<p class="lbl">Infrastructure "resources"</p>
+<ol>
+<li>VPC</li>
+<li>Subnets</li>
+<li>Internet gateway</li>
+<li>NAT gateway</li>
+<li>Security group</li>
+<li>EC2 instance</li>
+<li>Database</li>
+<li>Public IP</li>
+<li>Route 53 record</li>
+</ol>
+</div>
+</div>
+<div class="pains5" style="visibility:hidden" aria-hidden="true">
+<div><p class="k">Repeatability</p><p class="q">Can you recreate it, exactly?</p></div>
+<div><p class="k">Consistency</p><p class="q">Do same for dev, staging and prod</p></div>
+<div><p class="k">Reviewability</p><p class="q">Who checked it before it went live?</p></div>
+<div><p class="k">Accountability</p><p class="q">Who changed what, and when?</p></div>
+<div><p class="k">Guarding change</p><p class="q">What stops one wrong click in production?</p></div>
+</div>
+</div>
+<div class="cli-fg">
+<div class="tw vsc di-term cli-script">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">deploy.sh — aws-ugn-meetup</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico">$</span>deploy.sh<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup › deploy.sh</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-c">#!/usr/bin/env bash</span></p>
+<p><span class="ln">2</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-vpc</span> <span class="t-flag">--cidr-block</span> <span class="t-val">10.0.0.0/16</span></p>
+<p><span class="ln">3</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-subnet</span> <span class="t-flag">--vpc-id</span> <span class="t-id">vpc-0a1b</span> <span class="t-flag">--cidr-block</span> <span class="t-val">10.0.1.0/24</span> <span class="t-c"># public</span></p>
+<p><span class="ln">4</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-subnet</span> <span class="t-flag">--vpc-id</span> <span class="t-id">vpc-0a1b</span> <span class="t-flag">--cidr-block</span> <span class="t-val">10.0.2.0/24</span> <span class="t-c"># private</span></p>
+<p><span class="ln">5</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-internet-gateway</span></p>
+<p><span class="ln">6</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">attach-internet-gateway</span> <span class="t-flag">--internet-gateway-id</span> <span class="t-id">igw-0c2d</span> <span class="t-flag">--vpc-id</span> <span class="t-id">vpc-0a1b</span></p>
+<p><span class="ln">7</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-nat-gateway</span> <span class="t-flag">--subnet-id</span> <span class="t-id">subnet-0e3f</span> <span class="t-flag">--allocation-id</span> <span class="t-id">eipalloc-0g4h</span></p>
+<p><span class="ln">8</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">create-security-group</span> <span class="t-flag">--group-name</span> <span class="t-val">web</span> <span class="t-flag">--description</span> <span class="t-val">web</span> <span class="t-flag">--vpc-id</span> <span class="t-id">vpc-0a1b</span></p>
+<p><span class="ln">9</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">authorize-security-group-ingress</span> <span class="t-flag">--group-id</span> <span class="t-id">sg-0i5j</span> <span class="t-flag">--protocol</span> <span class="t-val">tcp</span> <span class="t-flag">--port</span> <span class="t-val">80</span> <span class="t-flag">--cidr</span> <span class="t-val">0.0.0.0/0</span></p>
+<p><span class="ln">10</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">run-instances</span> <span class="t-flag">--image-id</span> <span class="t-id">ami-0k6l</span> <span class="t-flag">--instance-type</span> <span class="t-val">t3.micro</span> <span class="t-flag">--subnet-id</span> <span class="t-id">subnet-0e3f</span> <span class="t-c">...</span></p>
+<p><span class="ln">11</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">allocate-address</span></p>
+<p><span class="ln">12</span><span class="t-cmd">aws</span> <span class="t-svc">ec2</span> <span class="t-act">associate-address</span> <span class="t-flag">--instance-id</span> <span class="t-id">i-0m7n</span> <span class="t-flag">--allocation-id</span> <span class="t-id">eipalloc-0o8p</span></p>
+<p><span class="ln">13</span><span class="t-cmd">aws</span> <span class="t-svc">route53</span> <span class="t-act">change-resource-record-sets</span> <span class="t-flag">--hosted-zone-id</span> <span class="t-id">Z0Q9</span> <span class="t-flag">--change-batch</span> <span class="t-val">file://a.json</span></p>
+<p><span class="ln">14</span><span class="t-c"># plus route tables: create-route-table, create-route, associate-route-table…</span></p>
+</div>
+</div>
+<div class="pains5 pains4" data-label="Problem with scripts">
+<div><p class="k">No idempotency</p><p class="q">Run it twice: an error, or duplicates?</p></div>
+<div><p class="k">No state tracking</p><p class="q">Delete a line: is the resource really gone?</p></div>
+<div><p class="k">Messy rollbacks</p><p class="q">Fails at step 7: who cleans up the half?</p></div>
+<div><p class="k">Hard-coded dependencies</p><p class="q">Every ID copied by hand, or parsed with jq.</p></div>
+</div>
+</div>
+<aside>Here’s the same app as a bash script, one or two AWS CLI commands per resource. Better than clicking: it’s fast and you can save it. But scripts have their own problems.
+No idempotency: run create-bucket or run-instances twice and you get an error or a duplicate. You end up writing if/else checks for whether each thing already exists.
+No state tracking: the script doesn’t remember what it built yesterday. Delete a line and the resource stays in AWS, orphaned and still costing money.
+Messy rollbacks: if a 10-step script fails at step 7, you’re left half-built, and cleaning up means writing your own undo script.
+Hard-coded dependencies: every orange ID comes from the output of an earlier command. Passing a new VPC ID or security group ID along means parsing text with jq or awk.</aside>
+</section>

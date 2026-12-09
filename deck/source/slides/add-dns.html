@@ -1,0 +1,61 @@
+<section id="add-dns" class="light">
+<h2>Add the <span class="tf-purple">Route 53</span> record</h2>
+<div class="um">
+<div class="um-left">
+<p class="di-step"><span class="num">1</span>Create dns.tf</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">dns.tf</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>Cloudflare → Route 53</p>
+<div class="um-reg">
+<p><b class="mono">purutuladhar.com</b> lives in Cloudflare.</p>
+<p>4 NS records hand <b class="mono">aws-ugn-meetup.</b> over to a Route 53 hosted zone.</p>
+</div>
+<p class="di-step"><span class="num">3</span>Plan and apply</p>
+<div class="tw di-term um-plan">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">plan</span></p>
+<p><span class="t-c">  # aws_route53_record.web will be created</span></p>
+<p><span class="di-ok">Plan: 1 to add</span><span class="it-out">, 0 to change, 0 to destroy.</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+<p><span class="di-ok">Apply complete! Resources: 1 added,</span></p>
+<p><span class="di-ok">0 changed, 0 destroyed.</span></p>
+</div>
+</div>
+</div>
+<div class="um-right">
+<p class="di-step"><span class="num">2</span>Add the DNS record</p>
+<div class="um-code">
+<div class="tw vsc di-term um-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">dns.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>dns.tf<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup-demo › dns.tf</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-act">resource</span> <span class="t-val">"aws_route53_record"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">zone_id</span>&#160;&#160;= <span class="t-val">"Z027447727OEOG72VHVF7"</span></p>
+<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">name</span>&#160;&#160;&#160;&#160; = <span class="t-val">"aws-ugn-meetup.purutuladhar.com"</span></p>
+<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">type</span>&#160;&#160;&#160;&#160; = <span class="t-val">"A"</span></p>
+<p><span class="ln">6</span>&#160;&#160;<span class="t-flag">ttl</span>&#160;&#160;&#160;&#160;&#160; = <span class="t-cmd">60</span></p>
+<p><span class="ln">7</span>&#160;&#160;<span class="t-flag">records</span>&#160;&#160;= [<span class="t-id">aws_eip.web.public_ip</span>]</p>
+<p><span class="ln">8</span>}</p>
+</div>
+</div>
+<div class="um-notes">
+<div class="um-br" style="top:0px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A Route 53 record, named <b>web</b></p></div>
+<div class="um-br" style="top:28px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Use our <b>aws-ugn-meetup</b> provider</p></div>
+<div class="um-br" style="top:56px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>The hosted zone, created once by hand</p></div>
+<div class="um-br" style="top:84px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>The domain name</p></div>
+<div class="um-br" style="top:112px; height:56px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>An A record, cached for 60 seconds</p></div>
+<div class="um-br" style="top:168px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Points at the Elastic IP from ec2.tf</p></div>
+</div>
+</div>
+</div>
+</div>
+<aside>Last piece up the stack: the DNS record, so people can reach the app by name. Step one: create dns.tf. Step two: a resource block, type aws_route53_record, named web. It uses our provider, the hosted zone ID, the name aws-ugn-meetup.purutuladhar.com, and it’s an A record with a 60-second TTL. The records line points at aws_eip.web.public_ip: the Elastic IP from ec2.tf. One more reference, so Terraform knows to create the IP first. The tip: my domain, purutuladhar.com, lives in Cloudflare. I created the Route 53 hosted zone once, by hand, and added 4 NS records in Cloudflare that hand this subdomain over to Route 53. That way, destroying the demo never breaks the delegation. Step three: terraform plan, 1 to add, then terraform apply and type yes.</aside>
+</section>

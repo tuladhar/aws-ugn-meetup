@@ -1,0 +1,21 @@
+<section id="click-vs-scripts" class="light">
+<h2 class="cvs-title">The problem still exists…</h2>
+<div class="cvs-grid">
+<div class="cvs-box good" data-label="Solved">
+<p class="it"><span class="mk ok">✓</span>Less clicking</p>
+<p class="it"><span class="mk ok">✓</span>Repeatability</p>
+<p class="it"><span class="mk ok">✓</span>Consistency</p>
+</div>
+<div class="cvs-box bad" data-label="Still not solved">
+<p class="it"><span class="mk no">✕</span>Reviewability</p>
+<p class="it"><span class="mk no">✕</span>Accountability</p>
+<p class="it"><span class="mk no">✕</span>Guarding change</p>
+<p class="it gap" aria-hidden="true"></p>
+<p class="it"><span class="mk no">✕</span>Idempotency</p>
+<p class="it"><span class="mk no">✕</span>State tracking</p>
+<p class="it"><span class="mk no">✕</span>Rollbacks</p>
+<p class="it"><span class="mk no">✕</span>Dependencies</p>
+</div>
+</div>
+<aside>So, from clicking to scripts: what did we fix? Less clicking, and we can repeat it: the same script builds dev, staging and prod the same way. But a lot is still broken. Nobody reviews what the script will actually change before it runs, and nobody can tell who ran it or when. Nothing guards production. And the script problems we just saw are still there: run it twice and it breaks, it has no idea what already exists, a failure halfway leaves a mess, and we wire IDs together by hand.</aside>
+</section>
