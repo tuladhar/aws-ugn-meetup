@@ -1,0 +1,35 @@
+<section id="vpc-module" class="light">
+<p class="eyebrow">Don’t start from scratch</p>
+<h2>Use a module: the VPC in about 15 lines</h2>
+<div class="mod">
+<div class="code-block">
+<p><span class="c-k">module</span> <span class="c-s">"vpc"</span> {</p>
+<p>&#160;&#160;source&#160;&#160;= <span class="c-s">"terraform-aws-modules/vpc/aws"</span></p>
+<p>&#160;&#160;version = <span class="c-s">"~&gt; 5.0"</span></p>
+<p>&#160;</p>
+<p>&#160;&#160;name = <span class="c-s">"myawesomeapp"</span></p>
+<p>&#160;&#160;cidr = <span class="c-s">"10.0.0.0/16"</span></p>
+<p>&#160;</p>
+<p>&#160;&#160;azs&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; = [<span class="c-s">"us-east-1a"</span>, <span class="c-s">"us-east-1b"</span>]</p>
+<p>&#160;&#160;public_subnets&#160;&#160;= [<span class="c-s">"10.0.1.0/24"</span>, <span class="c-s">"10.0.2.0/24"</span>]</p>
+<p>&#160;&#160;private_subnets = [<span class="c-s">"10.0.11.0/24"</span>, <span class="c-s">"10.0.12.0/24"</span>]</p>
+<p>&#160;</p>
+<p>&#160;&#160;enable_nat_gateway = <span class="c-k">true</span></p>
+<p>&#160;&#160;single_nat_gateway = <span class="c-k">true</span></p>
+<p>}</p>
+</div>
+<div class="mod-side">
+<p class="bignum in" style="--i:0">19</p>
+<p style="font-size:28px; color:var(--ink-soft)">resources from one block, in a single <b>terraform plan</b>:</p>
+<ul class="in" style="--i:1">
+<li>The VPC</li>
+<li>2 public + 2 private subnets</li>
+<li>Internet gateway</li>
+<li>NAT gateway + Elastic IP</li>
+<li>Route tables, routes and associations</li>
+</ul>
+<p class="soft" style="font-size:24px">Terraform Registry: <b>terraform-aws-modules/vpc/aws</b></p>
+</div>
+</div>
+<aside>Now we start provisioning. And here’s the thing: because Terraform is so widely used, you don’t write common pieces from scratch. Every AWS account needs a VPC, so the community maintains a VPC module on the Terraform Registry. We give it a name, a CIDR, two availability zones and our subnets, and it creates 19 resources: the VPC, four subnets, the internet gateway, a NAT gateway with its Elastic IP, and all the route tables. Remember the eight things on our myawesomeapp list? This one block covers four of them, plus the route tables we didn’t even list.</aside>
+</section>

@@ -1,0 +1,27 @@
+<section id="building-blocks" class="light">
+<p class="eyebrow">The building blocks</p>
+<h2>Five blocks cover most of what you’ll write</h2>
+<div style="display:flex; gap:56px; margin-top:48px; align-items:flex-start">
+<div class="code-block" style="width:960px">
+<p><span class="c-k">variable</span> <span class="c-s">"region"</span> { default = <span class="c-s">"ap-south-1"</span> }</p>
+<p><span class="c-k">provider</span> <span class="c-s">"aws"</span> { region = var.region }</p>
+<p><span class="c-k">data</span> <span class="c-s">"aws_vpc"</span> <span class="c-s">"default"</span> { default = true }</p>
+<p><span class="c-k">resource</span> <span class="c-s">"aws_security_group"</span> <span class="c-s">"web"</span> {</p>
+<p>&#160;&#160;vpc_id = data.aws_vpc.default.id</p>
+<p>}</p>
+<p><span class="c-k">resource</span> <span class="c-s">"aws_instance"</span> <span class="c-s">"web"</span> {</p>
+<p>&#160;&#160;instance_type = var.instance_type</p>
+<p>&#160;&#160;vpc_security_group_ids = [aws_security_group.web.id]</p>
+<p>}</p>
+<p><span class="c-k">output</span> <span class="c-s">"url"</span> { value = aws_instance.web.public_ip }</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px">
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">provider</h3><p class="soft" style="font-size:28px">Which cloud, which region</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">resource</h3><p class="soft" style="font-size:28px">Something Terraform creates and owns</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">data</h3><p class="soft" style="font-size:28px">Something that exists, looked up</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">variable</h3><p class="soft" style="font-size:28px">An input you can change</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">output</h3><p class="soft" style="font-size:28px">A value printed after apply</p></div>
+</div>
+</div>
+<aside>This is trimmed from the demo code. Point at the reference aws_security_group.web.id inside the instance: that’s how Terraform knows to create the security group first. You never write the order; Terraform works it out from references.</aside>
+</section>

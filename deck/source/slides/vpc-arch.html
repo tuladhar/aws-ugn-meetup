@@ -1,0 +1,30 @@
+<section id="vpc-arch" class="light">
+<p class="eyebrow">What the VPC module builds</p>
+<h2>One block of code, this whole network</h2>
+<div class="region">
+<div class="glabel"><div class="ico"></div><p>AWS Region · us-east-1</p></div>
+<div class="vpcg">
+<div class="vpc-top">
+<div class="glabel"><div class="ico"></div><p>VPC · myawesomeapp · 10.0.0.0/16</p></div>
+<div class="svc"><div class="ico"></div><p>Internet gateway</p></div>
+</div>
+<div class="azs">
+<div class="az">
+<p>Availability Zone · us-east-1a</p>
+<div class="sn pub"><p class="nm">Public subnet</p><p class="ip">10.0.1.0/24</p><div class="svc"><div class="ico"></div><p>NAT gateway</p></div></div>
+<div class="sn priv"><p class="nm">Private subnet</p><p class="ip">10.0.11.0/24</p></div>
+</div>
+<div class="az">
+<p>Availability Zone · us-east-1b</p>
+<div class="sn pub"><p class="nm">Public subnet</p><p class="ip">10.0.2.0/24</p></div>
+<div class="sn priv"><p class="nm">Private subnet</p><p class="ip">10.0.12.0/24</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="rts">
+<div class="rt"><div class="ico"></div><p><b>Public route table:</b> 0.0.0.0/0 → internet gateway</p></div>
+<div class="rt"><div class="ico"></div><p><b>Private route table:</b> 0.0.0.0/0 → NAT gateway</p></div>
+</div>
+<aside>This is what that one module block builds. A VPC in us-east-1 across two availability zones. Each zone has a public subnet, which routes to the internet through the internet gateway, and a private subnet, which reaches the internet through the single NAT gateway in zone a. Public things like load balancers go in public subnets; servers and databases go in private ones.</aside>
+</section>

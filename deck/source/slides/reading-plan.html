@@ -1,0 +1,26 @@
+<section id="reading-plan" class="light">
+<p class="eyebrow">Reading a plan</p>
+<h2>Read the plan before you type “yes”</h2>
+<div style="display:flex; gap:64px; margin-top:56px; align-items:flex-start">
+<table class="t" style="width:820px; margin-top:0; font-size:32px">
+<tr><th style="width:24%">Symbol</th><th style="width:76%">Meaning</th></tr>
+<tr><td class="code">+</td><td>Create</td></tr>
+<tr><td class="code">~</td><td>Update in place</td></tr>
+<tr><td class="code">-/+</td><td>Destroy, then recreate (replace)</td></tr>
+<tr><td class="code">-</td><td>Destroy</td></tr>
+</table>
+<div class="code-block" style="flex:1">
+<p><span class="c-c"># aws_instance.web must be replaced</span></p>
+<p><span class="c-s">-/+</span> resource "aws_instance" "web" {</p>
+<p>&#160;&#160;<span class="c-s">~</span> user_data = "…" <span class="c-c"># forces</span></p>
+<p>&#160;&#160;<span class="c-c">&#160;&#160;# replacement</span></p>
+<p>}</p>
+<p>&#160;</p>
+<p>Plan: 1 to add, 0 to change,</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;1 to destroy.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">A <b>-/+</b> on a web server is fine. A <b>-/+</b> on your database is a very bad day.</p>
+<aside>The symbols tell you what will happen to each resource. Watch for -/+: Terraform will delete and recreate it. On a stateless web server that’s fine; on a database it means data loss. Always read the summary line before typing yes.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="demo" class="dark" data-transition="fade">
+<p class="eyebrow">Live demo</p>
+<h2>A web server on AWS, from an empty folder to gone</h2>
+<p class="lede" style="margin-top:32px">EC2 and a security group in Mumbai (ap-south-1), on the default VPC.</p>
+<div class="steps">
+<div class="step in" style="--i:0"><p class="n">01</p><h3>Write</h3><p>Read the .tf files</p></div>
+<div class="step in" style="--i:1"><p class="n">02</p><h3>Init</h3><p>Get the AWS provider</p></div>
+<div class="step in" style="--i:2"><p class="n">03</p><h3>Plan</h3><p>4 to add</p></div>
+<div class="step in" style="--i:3"><p class="n">04</p><h3>Apply</h3><p>Type yes</p></div>
+<div class="step in" style="--i:4"><p class="n">05</p><h3>Verify</h3><p>Open the page</p></div>
+<div class="step in" style="--i:5"><p class="n">06</p><h3>Modify</h3><p>A tag (~), then the message (-/+)</p></div>
+<div class="step in" style="--i:6"><p class="n">07</p><h3>Destroy</h3><p>4 to destroy</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Let’s switch to the terminal.</p>
+<aside>Follow demo/README.md. Init was already run before the session. Modify: first add the Event tag in main.tf and apply (1 to change), then apply with -var 'message=Namaste from Terraform!' (1 to add, 1 to destroy; the public IP changes). End with destroy and show the instance terminating in the console. Fallback: the recorded dry run.</aside>
+</section>

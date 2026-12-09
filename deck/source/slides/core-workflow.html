@@ -1,0 +1,12 @@
+<section id="core-workflow" class="dark">
+<p class="eyebrow">Step 6</p>
+<h2>The core Terraform workflow</h2>
+<div class="cw">
+<div class="cw-step in" style="--i:0"><p class="n">01</p><h3>Initialize</h3><p class="cmd">terraform init</p><p class="d">Downloads the AWS provider plugin defined in provider.tf.</p></div>
+<div class="cw-step in" style="--i:1"><p class="n">02</p><h3>Plan</h3><p class="cmd">terraform plan</p><p class="d">Previews infrastructure changes before applying them.</p></div>
+<div class="cw-step in" style="--i:2"><p class="n">03</p><h3>Apply</h3><p class="cmd">terraform apply</p><p class="d">Provisions the resources in your AWS account.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Init once. Then plan and apply, every time you change the code.</p>
+<aside>Three commands. Init downloads the AWS provider plugin. Plan shows what will change, without touching anything. Apply makes the changes in your AWS account. You init once per project, then loop plan and apply as the code changes.</aside>
+</section>

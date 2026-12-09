@@ -1,0 +1,20 @@
+<section id="aws-auth" class="light">
+<p class="eyebrow">Step 3</p>
+<h2>Authenticate with AWS</h2>
+<div class="gs">
+<div class="gs-list">
+<div class="gs-item in" style="--i:0"><p class="num">1</p><div class="gs-body"><h3>Create an IAM user</h3><p>A dedicated Terraform user in AWS IAM, with programmatic access.</p></div></div>
+<div class="gs-item in" style="--i:1"><p class="num">2</p><div class="gs-body"><h3>Generate keys</h3><p>Get your <b>Access Key ID</b> and <b>Secret Access Key</b>.</p></div></div>
+<div class="gs-item warn in" style="--i:2"><p class="num">!</p><div class="gs-body"><h3>Never hardcode keys in .tf files</h3><p>Security best practice: keys stay out of your code and out of Git.</p></div></div>
+<div class="gs-item in" style="--i:3"><p class="num">3</p><div class="gs-body"><h3>Configure locally</h3><p>Run <b>aws configure</b> (or set environment variables). Terraform finds the credentials automatically.</p></div></div>
+</div>
+<div class="code-block term">
+<p><span class="c-c">$</span> aws configure</p>
+<p>AWS Access Key ID: <span class="c-s">AKIA…</span></p>
+<p>AWS Secret Access Key: <span class="c-s">••••••••</span></p>
+<p>Default region name: <span class="c-s">us-east-1</span></p>
+<p>Default output format: <span class="c-s">json</span></p>
+</div>
+</div>
+<aside>Terraform needs AWS credentials. Create a dedicated IAM user for Terraform with programmatic access, generate an access key, and never put those keys in your .tf files. Run aws configure, or set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, and Terraform picks them up automatically. For teams and production, short-lived credentials through IAM Identity Center (aws configure sso) are even better.</aside>
+</section>

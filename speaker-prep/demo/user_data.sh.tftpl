@@ -1,0 +1,10 @@
+#!/bin/bash
+mkdir -p /srv/www
+cat > /srv/www/index.html <<HTML
+<!doctype html>
+<html><body style="font-family:sans-serif;text-align:center;margin-top:20vh">
+<h1>${message}</h1>
+<p>Built with Terraform on AWS</p>
+</body></html>
+HTML
+cd /srv/www && nohup python3 -m http.server 80 >/var/log/web.log 2>&1 &

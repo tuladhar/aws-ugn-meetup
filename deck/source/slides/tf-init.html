@@ -1,0 +1,27 @@
+<section id="tf-init" class="light">
+<p class="eyebrow">Step 7</p>
+<h2>terraform init: get ready to go</h2>
+<div class="init">
+<div class="code-block">
+<p><span class="c-c">$</span> terraform init</p>
+<p>&#160;</p>
+<p>Initializing the backend...</p>
+<p>Initializing provider plugins...</p>
+<p>- Finding hashicorp/aws versions matching <span class="c-s">"~&gt; 5.0"</span>...</p>
+<p>- Installing <span class="c-s">hashicorp/aws v5.x.x</span>...</p>
+<p>- Installed <span class="c-s">hashicorp/aws v5.x.x</span> (signed by HashiCorp)</p>
+<p>&#160;</p>
+<p>Terraform has created a lock file <span class="c-s">.terraform.lock.hcl</span></p>
+<p>&#160;</p>
+<p><span class="c-ok">Terraform has been successfully initialized!</span></p>
+</div>
+<div class="init-notes">
+<div class="in" style="--i:0"><h3>Downloads the AWS provider</h3><p>The plugin that turns your .tf files into AWS API calls, saved in .terraform/</p></div>
+<div class="in" style="--i:1"><h3>Locks the version</h3><p>.terraform.lock.hcl makes every teammate get the same provider.</p></div>
+<div class="in" style="--i:2"><h3>Sets up the backend</h3><p>Where state will live. Local for now.</p></div>
+<div class="prov in" style="--i:3"><h3>Remember: many providers</h3><p>Terraform works with many. Today we only need one.</p>
+<div class="row"><p class="chip on">AWS</p><p class="chip off">Azure</p><p class="chip off">Google Cloud</p><p class="chip off">Cloudflare</p><p class="chip off">GitHub</p></div></div>
+</div>
+</div>
+<aside>First command: terraform init. Remember, Terraform works with many providers: AWS, Azure, Google Cloud, Cloudflare, GitHub and more. Here we only work with AWS, so init downloads just the AWS provider, locks its version in .terraform.lock.hcl, and sets up where state will live. After this, everything is ready to go.</aside>
+</section>

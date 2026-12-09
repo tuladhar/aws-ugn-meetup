@@ -1,0 +1,16 @@
+<section id="install-terraform" class="light">
+<p class="eyebrow">Step 1</p>
+<h2>Install the Terraform CLI</h2>
+<div class="cards c3" style="margin-top:48px">
+<div class="card in" style="--i:0"><p class="os">macOS</p><div class="shell"><p>brew tap hashicorp/tap</p><p>brew install hashicorp/tap/terraform</p></div></div>
+<div class="card in" style="--i:1"><p class="os">Windows</p><div class="shell"><p>winget install Hashicorp.Terraform</p></div></div>
+<div class="card in" style="--i:2"><p class="os">Linux (Ubuntu, Debian)</p><div class="shell"><p>sudo apt install terraform</p></div><p>After adding HashiCorp’s apt repository</p></div>
+</div>
+<div class="verify">
+<div class="code-block"><p><span class="c-c">$</span> terraform version</p><p><span class="c-s">Terraform v1.x.x</span></p></div>
+<p class="soft" style="font-size:28px">See a version number? You’re ready.</p>
+</div>
+<div class="spacer"></div>
+<p class="soft" style="font-size:28px">All options: <b>developer.hashicorp.com/terraform/install</b></p>
+<aside>First step: install the Terraform CLI. It’s a single binary. On a Mac, use Homebrew with HashiCorp’s tap. On Windows, winget. On Ubuntu or Debian, add HashiCorp’s apt repository, then apt install. Then run terraform version: if you see a version number, you’re ready.</aside>
+</section>

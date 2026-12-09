@@ -1,0 +1,19 @@
+<section id="how-it-talks" class="dark" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2>Terraform never clicks. It calls the AWS API.</h2>
+<div class="flow">
+<div class="node in" style="--i:0"><h3>.tf files</h3><p>What you want</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:1"></x-shape>
+<div class="node in" style="--i:2"><h3>Terraform</h3><p>Plans the changes</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:3"></x-shape>
+<div class="node hl in" style="--i:4"><h3>AWS provider</h3><p>Turns blocks into API calls</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:5"></x-shape>
+<div class="node in" style="--i:6"><h3>AWS APIs</h3><p>EC2, VPC, S3, IAM…</p></div>
+</div>
+<ul class="biglist" style="margin-top:80px">
+<li>The provider is a plugin that <b>terraform init</b> downloads</li>
+<li>It uses the same credentials as the AWS CLI: <b>aws configure</b>, profiles or SSO</li>
+<li>Everything goes through the API, so anything you can click, you can code</li>
+</ul>
+<aside>Terraform itself knows nothing about AWS. The AWS provider, a plugin downloaded by terraform init, translates each resource block into AWS API calls, using the same credentials as the AWS CLI.</aside>
+</section>

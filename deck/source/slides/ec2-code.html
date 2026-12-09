@@ -1,0 +1,32 @@
+<section id="ec2-code" class="light">
+<p class="eyebrow">Add the server</p>
+<h2>An EC2 instance, and how to read it</h2>
+<div class="ec2">
+<div class="code-block">
+<p><span class="mk">1</span> <span class="c-k">data</span> <span class="c-s">"aws_ami"</span> <span class="c-s">"al2023"</span> {</p>
+<p>&#160;&#160;&#160;&#160;most_recent = <span class="c-k">true</span></p>
+<p>&#160;&#160;&#160;&#160;owners&#160;&#160;&#160;&#160;&#160;&#160;= [<span class="c-s">"amazon"</span>]</p>
+<p><span class="mk">5</span>&#160;&#160;filter {</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;name&#160;&#160; = <span class="c-s">"name"</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;values = [<span class="c-s">"al2023-ami-2023.*-x86_64"</span>]</p>
+<p>&#160;&#160;&#160;&#160;}</p>
+<p>&#160;&#160;}</p>
+<p>&#160;</p>
+<p><span class="mk">2</span> <span class="c-k">resource</span> <span class="c-s">"aws_instance"</span> <span class="c-s">"web"</span> {</p>
+<p>&#160;&#160;&#160;&#160;ami&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; = <span class="mk">3</span> data.aws_ami.al2023.id</p>
+<p>&#160;&#160;&#160;&#160;instance_type = <span class="c-s">"t3.micro"</span></p>
+<p>&#160;&#160;&#160;&#160;subnet_id&#160;&#160;&#160;&#160; = <span class="mk">3</span> module.vpc.public_subnets[0]</p>
+<p>&#160;&#160;&#160;&#160;associate_public_ip_address = <span class="c-k">true</span></p>
+<p><span class="mk">4</span>&#160;&#160;tags = { Name = <span class="c-s">"myawesomeapp-web"</span> }</p>
+<p>&#160;&#160;}</p>
+</div>
+<div class="lang">
+<div class="lang-item in" style="--i:0"><p class="badge-n">1</p><div><h3>data: look something up</h3><p>Find what already exists: the latest Amazon Linux 2023 image.</p></div></div>
+<div class="lang-item in" style="--i:1"><p class="badge-n">2</p><div><h3>resource: create something</h3><p>Type aws_instance, our name web.</p></div></div>
+<div class="lang-item in" style="--i:2"><p class="badge-n">3</p><div><h3>References connect blocks</h3><p>type.name.attribute. Terraform reads these and builds in the right order: VPC first, then the server.</p></div></div>
+<div class="lang-item in" style="--i:3"><p class="badge-n">4</p><div><h3>Values have types</h3><p>"string", true / false, [list], { map }.</p></div></div>
+<div class="lang-item in" style="--i:4"><p class="badge-n">5</p><div><h3>Nested blocks</h3><p>Some settings are blocks inside blocks, like filter.</p></div></div>
+</div>
+</div>
+<aside>Now the server. Read it with the numbers. One: a data block looks something up instead of creating it, here the latest Amazon Linux 2023 image from Amazon. Two: a resource block creates something: an aws_instance we call web. Three: references. data.aws_ami.al2023.id and module.vpc.public_subnets[0] connect this block to others, so Terraform knows to build the VPC first. Four: values have types: strings in quotes, true or false, lists in square brackets, maps in curly braces. Five: some settings are nested blocks, like filter. Run plan again: 20 to add, the 19 from the VPC plus our server.</aside>
+</section>

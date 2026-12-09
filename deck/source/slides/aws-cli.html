@@ -1,0 +1,22 @@
+<section id="aws-cli" class="light">
+<p class="eyebrow">Better than clicking: typing</p>
+<h2>The AWS CLI: one command, one server</h2>
+<div class="code-block cli">
+<p><span class="c-k">aws</span> ec2 run-instances \</p>
+<p>&#160;&#160;--image-id <span class="c-s">resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64</span> \</p>
+<p>&#160;&#160;--instance-type <span class="c-s">t3.micro</span> \</p>
+<p>&#160;&#160;--security-group-ids <span class="c-s">sg-0123456789abcdef0</span> \</p>
+<p>&#160;&#160;--tag-specifications <span class="c-s">'ResourceType=instance,Tags=[{Key=Name,Value=web}]'</span></p>
+</div>
+<div class="score">
+<div class="sc yes in" style="--i:0"><p class="k">Less clicking</p><p class="v">Solved</p></div>
+<div class="sc yes in" style="--i:1"><p class="k">Repeatability</p><p class="v">Solved</p></div>
+<div class="sc no in" style="--i:2"><p class="k">Consistency</p><p class="v">Not solved</p></div>
+<div class="sc no in" style="--i:3"><p class="k">Reviewability</p><p class="v">Not solved</p></div>
+<div class="sc no in" style="--i:4"><p class="k">Accountability</p><p class="v">Not solved</p></div>
+<div class="sc no in" style="--i:5"><p class="k">Guarding change</p><p class="v">Not solved</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Run it twice, get two servers. A command doesn’t know what already exists.</p>
+<aside>Typing beats clicking. Save this in a script and you can repeat it, with no clicking. But it only solves two of our five problems. The CLI has no memory: run the script twice and you get two servers. It can’t tell you what changed, nobody reviews it, and nothing stops a wrong command in production.</aside>
+</section>

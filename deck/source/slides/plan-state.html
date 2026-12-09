@@ -1,0 +1,32 @@
+<section id="plan-state" class="light">
+<p class="eyebrow">Plan and apply again</p>
+<h2>Only the new server. How does Terraform know?</h2>
+<div class="ps">
+<div class="code-block">
+<p><span class="c-c">$</span> terraform plan</p>
+<p class="c-dim">module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a1b…]</p>
+<p class="c-dim">module.vpc.aws_subnet.public[0]: Refreshing state...</p>
+<p class="c-dim">… 17 more, all unchanged</p>
+<p>&#160;</p>
+<p><span class="c-ok">+</span> aws_instance.web will be created</p>
+<p>&#160;</p>
+<p>Plan: <span class="c-s">1 to add</span>, 0 to change, 0 to destroy.</p>
+<p>&#160;</p>
+<p><span class="c-c">$</span> terraform apply</p>
+<p><span class="c-ok">Apply complete! Resources: 1 added, 0 changed, 0 destroyed.</span></p>
+</div>
+<div class="ps-side">
+<div class="cmp in" style="--i:0">
+<div class="code-side"><p class="lbl2">Your code</p><p class="num2">20</p><p class="sub">resources wanted</p></div>
+<div class="state-side"><p class="lbl2">terraform.tfstate</p><p class="num2">19</p><p class="sub">already built</p></div>
+</div>
+<p class="diff in" style="--i:1">Difference: 1 to add</p>
+<ul class="in" style="--i:2">
+<li><b>State</b> is Terraform’s record of what it built, saved locally in terraform.tfstate</li>
+<li><b>Plan</b> compares your code with the state, so existing things show no change</li>
+<li><b>Apply</b> adds to the state: now it knows about 20</li>
+</ul>
+</div>
+</div>
+<aside>Run plan again. Look at the top: the VPC, subnets and gateways all say refreshing state, and nothing changes, because we didn’t change them. Only one thing is new: the server. Plan: 1 to add. How does Terraform know? State. After the first apply, Terraform saved what it built in a file, terraform.tfstate, here on my laptop. Our infrastructure is at a certain state, and we can keep adding to it. During plan, Terraform compares the code with that state: 20 wanted, 19 already exist, so 1 to add. Apply builds it and updates the state to 20.</aside>
+</section>

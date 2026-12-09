@@ -1,0 +1,13 @@
+<section id="structure" class="light">
+<p class="eyebrow">Step 4</p>
+<h2>Recommended project structure</h2>
+<p class="lede" style="margin-top:24px">Terraform reads all .tf files in a directory together. Separate files keep the project organized and easy to understand.</p>
+<table class="t" style="font-size:30px">
+<tr><th style="width:26%">File</th><th style="width:74%">Purpose</th></tr>
+<tr><td class="code">provider.tf</td><td>Terraform version constraints, AWS provider plugin and target region</td></tr>
+<tr><td class="code">main.tf</td><td>Core infrastructure resources (EC2, S3, VPC…)</td></tr>
+<tr><td class="code">variables.tf</td><td>Input variable declarations, to avoid hardcoding values</td></tr>
+<tr><td class="code">outputs.tf</td><td>Useful values printed after deployment (public IP, bucket ARN…)</td></tr>
+</table>
+<aside>Four files is the usual starting point. Terraform merges every .tf file in the folder, so this split is for people, not for Terraform.</aside>
+</section>

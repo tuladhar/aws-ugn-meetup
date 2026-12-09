@@ -1,0 +1,17 @@
+<section id="repeat-anywhere" class="light">
+<p class="eyebrow">Remember production?</p>
+<h2>Same code, any AWS account</h2>
+<div class="accts">
+<div class="acct in" style="--i:0"><p class="lbl">Staging account</p><div class="code-block"><p><span class="c-c">$</span> terraform workspace select staging</p><p><span class="c-c">$</span> AWS_PROFILE=staging terraform apply</p></div></div>
+<div class="acct in" style="--i:1"><p class="lbl">Production account</p><div class="code-block"><p><span class="c-c">$</span> terraform workspace select production</p><p><span class="c-c">$</span> AWS_PROFILE=production terraform apply</p></div></div>
+</div>
+<div class="cards c4 solved" style="margin-top:40px">
+<div class="card in" style="--i:2"><p class="was">New IDs</p><h3>Found for you</h3><p>Terraform tracks every ID in state.</p></div>
+<div class="card in" style="--i:3"><p class="was">Drift</p><h3>Identical</h3><p>Both accounts come from the same code.</p></div>
+<div class="card in" style="--i:4"><p class="was">No record</p><h3>It’s in Git</h3><p>The code is the record.</p></div>
+<div class="card in" style="--i:5"><p class="was">Run twice</p><h3>“No changes.”</h3><p>Apply again and nothing is duplicated.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">The whole of myawesomeapp, rebuilt in another account in minutes.</p>
+<aside>Remember the production problem from the CLI? Here’s the same thing with Terraform. A workspace keeps a separate state for each account; point AWS_PROFILE at the other account and apply. Every problem from that slide is gone: Terraform tracks the new IDs, both accounts come from the same code, the record is in Git, and running it twice just says no changes.</aside>
+</section>

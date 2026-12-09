@@ -1,0 +1,25 @@
+<section id="project-dir" class="light">
+<p class="eyebrow">Step 2</p>
+<h2>Create a directory for your infrastructure</h2>
+<div class="files">
+<div class="code-block">
+<p><span class="c-c">$</span> mkdir myawesomeapp</p>
+<p><span class="c-c">$</span> cd myawesomeapp</p>
+<p>&#160;</p>
+<p><span class="c-s">myawesomeapp/</span></p>
+<p>├─ versions.tf</p>
+<p>├─ variables.tf</p>
+<p>├─ main.tf</p>
+<p>└─ outputs.tf</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px">
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">versions.tf</h3><p class="soft" style="font-size:28px">Terraform and AWS provider versions</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">variables.tf</h3><p class="soft" style="font-size:28px">Inputs, like region and instance size</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">main.tf</h3><p class="soft" style="font-size:28px">The resources: VPC, EC2, Route 53…</p></div>
+<div><h3 class="mono" style="font-size:32px; color:var(--purple)">outputs.tf</h3><p class="soft" style="font-size:28px">Values to print, like the URL</p></div>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Terraform reads every .tf file in the folder. The file names are a convention, not a rule.</p>
+<aside>Step two: make a folder for our infrastructure code. We’ll call it myawesomeapp, after our app. Inside, the usual convention is four files: versions, variables, main and outputs. Terraform actually reads every .tf file in the folder as one, so the names are just to keep it tidy.</aside>
+</section>

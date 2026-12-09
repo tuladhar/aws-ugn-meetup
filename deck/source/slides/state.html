@@ -1,0 +1,17 @@
+<section id="state" class="light">
+<p class="eyebrow">State</p>
+<h2>State is Terraform’s memory</h2>
+<p class="lede" style="margin-top:32px"><b>terraform plan</b> compares three things, then shows only the difference.</p>
+<div class="cards c3" style="margin-top:48px">
+<div class="card in" style="--i:0"><x-icon class="icon" name="Code"></x-icon><h3>Your code</h3><p>The <b>.tf</b> files: what you want.</p></div>
+<div class="card in" style="--i:1"><x-icon class="icon" name="Database"></x-icon><h3>The state file</h3><p><b>terraform.tfstate</b>: what Terraform built, with real AWS IDs.</p></div>
+<div class="card in" style="--i:2"><x-icon class="icon" name="Cloud"></x-icon><h3>Real AWS</h3><p>What actually exists right now.</p></div>
+</div>
+<div style="display:flex; gap:32px; margin-top:48px">
+<p style="flex:1; font-size:28px"><b>Never commit state to Git.</b> <span class="soft">It can hold secrets.</span></p>
+<p style="flex:1; font-size:28px"><b>In a team, store it in S3</b> <span class="soft">with locking, so two applies can’t collide.</span></p>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Lose the state, and Terraform forgets it built anything.</p>
+<aside>State maps every block in your code to a real resource ID in AWS. Plan compares code, state and reality. Never commit it: it can contain secrets. Teams keep it in an S3 backend with locking.</aside>
+</section>

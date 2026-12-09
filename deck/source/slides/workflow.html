@@ -1,0 +1,14 @@
+<section id="workflow" class="light">
+<p class="eyebrow">The workflow</p>
+<h2>Four commands you’ll type every day</h2>
+<table class="t" style="font-size:32px">
+<tr><th style="width:36%">Command</th><th style="width:64%">What it does</th></tr>
+<tr><td class="code">terraform init</td><td>Downloads providers and sets up state. Once per project.</td></tr>
+<tr><td class="code">terraform plan</td><td>Shows what will change. Changes nothing.</td></tr>
+<tr><td class="code">terraform apply</td><td>Shows the plan again, asks “yes”, then makes the changes.</td></tr>
+<tr><td class="code">terraform destroy</td><td>Deletes everything this project created.</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="soft" style="font-size:28px">Also handy: <span class="mono">terraform fmt</span> · <span class="mono">terraform validate</span> · <span class="mono">terraform output</span></p>
+<aside>Init once, then plan and apply in a loop as you change the code. Destroy when you’re done practising. fmt tidies the files, validate checks syntax, output prints values like the URL.</aside>
+</section>

@@ -1,0 +1,22 @@
+<section id="app-cli" class="light">
+<p class="eyebrow">Same app, typed instead of clicked</p>
+<h2>myawesomeapp.com with the AWS CLI</h2>
+<div class="code-block cli-steps">
+<p><span class="n">1</span> aws ec2 create-vpc --cidr-block 10.0.0.0/16</p>
+<p><span class="n">2</span> aws ec2 create-subnet --vpc-id <span class="id">vpc-0a1b</span> --cidr-block 10.0.1.0/24 <span class="c-c"># public</span></p>
+<p>&#160;&#160;aws ec2 create-subnet --vpc-id <span class="id">vpc-0a1b</span> --cidr-block 10.0.2.0/24 <span class="c-c"># private</span></p>
+<p><span class="n">3</span> aws ec2 create-internet-gateway</p>
+<p>&#160;&#160;aws ec2 attach-internet-gateway --internet-gateway-id <span class="id">igw-0c2d</span> --vpc-id <span class="id">vpc-0a1b</span></p>
+<p><span class="n">4</span> aws ec2 create-nat-gateway --subnet-id <span class="id">subnet-0e3f</span> --allocation-id <span class="id">eipalloc-0g4h</span></p>
+<p><span class="n">5</span> aws ec2 create-security-group --group-name web --description web --vpc-id <span class="id">vpc-0a1b</span></p>
+<p>&#160;&#160;aws ec2 authorize-security-group-ingress --group-id <span class="id">sg-0i5j</span> --protocol tcp --port 80 --cidr 0.0.0.0/0</p>
+<p><span class="n">6</span> aws ec2 run-instances --image-id <span class="id">ami-0k6l</span> --instance-type t3.micro --subnet-id <span class="id">subnet-0e3f</span> ...</p>
+<p><span class="n">7</span> aws ec2 allocate-address</p>
+<p>&#160;&#160;aws ec2 associate-address --instance-id <span class="id">i-0m7n</span> --allocation-id <span class="id">eipalloc-0o8p</span></p>
+<p><span class="n">8</span> aws route53 change-resource-record-sets --hosted-zone-id <span class="id">Z0Q9</span> --change-batch file://a.json</p>
+<p class="c-c">&#160;&#160;# plus route tables: create-route-table, create-route, associate-route-table…</p>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Every <span style="color:var(--orange-ink)"><b>orange ID</b></span> comes from the output of an earlier command. Copy, paste, hope.</p>
+<aside>Here’s the same app with the AWS CLI, one or two commands per resource. Better than clicking, and you can save it in a script. But look at the orange IDs: each one comes from the output of a previous command. You copy it, paste it into the next one, and hope you got the right one. And route tables aren’t even on here yet.</aside>
+</section>

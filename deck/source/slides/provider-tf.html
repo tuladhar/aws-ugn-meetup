@@ -1,0 +1,21 @@
+<section id="provider-tf" class="light">
+<p class="eyebrow">Step 5</p>
+<h2>Configuring provider.tf</h2>
+<div class="code-block ptf">
+<p><span class="c-k">terraform</span> {</p>
+<p>&#160;&#160;required_version = <span class="c-s">"&gt;= 1.7"</span></p>
+<p>&#160;</p>
+<p>&#160;&#160;<span class="c-k">required_providers</span> {</p>
+<p>&#160;&#160;&#160;&#160;aws = {</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;source&#160;&#160;= <span class="c-s">"hashicorp/aws"</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;version = <span class="c-s">"~&gt; 5.0"</span></p>
+<p>&#160;&#160;&#160;&#160;}</p>
+<p>&#160;&#160;}</p>
+<p>}</p>
+<p>&#160;</p>
+<p><span class="c-k">provider</span> <span class="c-s">"aws"</span> {</p>
+<p>&#160;&#160;region = <span class="c-s">"us-east-1"</span> <span class="c-c"># Credentials come from the AWS CLI or env vars</span></p>
+<p>}</p>
+</div>
+<aside>provider.tf says which Terraform version we need, which provider plugin to download (hashicorp/aws, version 5), and which region to use. Notice what’s not here: no keys. The credentials come from aws configure or environment variables.</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="make-it-real" class="dark">
+<p class="eyebrow">Code → real infrastructure</p>
+<h2>Right now our VPC only exists in code. Let’s make it real.</h2>
+<div class="real">
+<div class="real-col in" style="--i:0">
+<p class="n">01</p><h3>Init</h3>
+<div class="code-block"><p><span class="c-c">$</span> terraform init</p><p>Downloading <span class="c-s">vpc</span> module…</p><p>Installing <span class="c-s">hashicorp/aws</span>…</p><p><span class="c-ok">Successfully initialized!</span></p></div>
+<p class="d">Gets the AWS provider and the VPC module.</p>
+</div>
+<div class="real-col in" style="--i:1">
+<p class="n">02</p><h3>Plan</h3>
+<div class="code-block"><p><span class="c-c">$</span> terraform plan</p><p><span class="c-ok">+</span> module.vpc.aws_vpc.this</p><p><span class="c-ok">+</span> module.vpc.aws_subnet…</p><p>Plan: <span class="c-s">19 to add</span>, 0 to change, 0 to destroy.</p></div>
+<p class="d">Shows what will be created. Nothing changes yet.</p>
+</div>
+<div class="real-col in" style="--i:2">
+<p class="n">03</p><h3>Apply</h3>
+<div class="code-block"><p><span class="c-c">$</span> terraform apply</p><p>Do you want to perform these actions?</p><p>Enter a value: <span class="c-s">yes</span></p><p><span class="c-ok">Apply complete! Resources: 19 added.</span></p></div>
+<p class="d">Creates it for real in your AWS account.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="bridge">Open the VPC console: everything from the diagram is there, built from code.</p>
+<aside>Right now our infrastructure only exists as code. To make it real: terraform init downloads the AWS provider and the VPC module. terraform plan shows exactly what will be created: 19 resources, nothing changed yet. terraform apply asks for a yes, then creates it all in our AWS account. Then open the VPC console and show the VPC, subnets, gateways and route tables from the diagram.</aside>
+</section>
