@@ -2,6 +2,8 @@
 
 Code from the talk **"Terraform on AWS: Your First Infrastructure as Code Project"** at the AWS User Group Nepal meetup, 10 December 2026.
 
+`aws-ugn-meetup-demo/` is the live demo from the talk: a `provider.tf` that uses the `aws-ugn-meetup` AWS CLI profile, ready for `terraform init`.
+
 It builds a small web app, `myawesomeapp`, from code:
 
 - A VPC with 2 public and 2 private subnets, an internet gateway, a NAT gateway and route tables, using the [terraform-aws-modules/vpc](https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest) module
