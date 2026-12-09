@@ -29,13 +29,13 @@
 <div class="cn-win va-win">
 <div class="cn-chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="cn-url">aws-ugn-meetup.purutuladhar.com</p></div>
 <div class="va-page">
-<h3>Welcome to nginx!</h3>
-<p>If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
-<p>For online documentation and support please refer to <u>nginx.org</u>.<br>Commercial support is available at <u>nginx.com</u>.</p>
-<p><i>Thank you for using nginx.</i></p>
+<h3>Welcome to Terraform on AWS demo!</h3>
+<p>If you see this page, the demo is working. Everything behind it, from the VPC to this DNS name, was built with Terraform.</p>
+<p>The code is on GitHub at <u>github.com/tuladhar/aws-ugn-meetup</u>.</p>
+<p><i>Thank you for listening to the talk!</i></p>
 </div>
 </div>
 </div>
 </div>
-<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is the nginx welcome page. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
+<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is our own welcome page, written by the boot script. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
 </section>

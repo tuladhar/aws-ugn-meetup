@@ -6,10 +6,7 @@ resource "aws_instance" "web" {
   vpc_security_group_ids      = [aws_security_group.web.id]
   associate_public_ip_address = true
 
-  user_data                   = <<-EOT
-    #!/bin/bash
-    apt-get update && apt-get install -y nginx
-  EOT
+  user_data                   = file("user_data.sh")
   user_data_replace_on_change = true
 
   tags = {

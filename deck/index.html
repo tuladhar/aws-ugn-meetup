@@ -2031,11 +2031,11 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <h2>Add <span class="tf-purple">EC2</span> and a public IP</h2>
 <div class="um">
 <div class="um-left">
-<p class="di-step"><span class="num">1</span>Create ec2.tf</p>
+<p class="di-step"><span class="num">1</span>Create the two files</p>
 <div class="tw di-term">
 <div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
 <div class="tw-body">
-<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">ec2.tf</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">ec2.tf user_data.sh</span></p>
 </div>
 </div>
 <p class="di-step"><span class="num tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Resources link together</p>
@@ -2074,21 +2074,18 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <p><span class="ln">6</span>&#160;&#160;<span class="t-flag">vpc_security_group_ids</span>&#160;&#160;&#160;&#160;&#160;&#160;= [<span class="t-id">aws_security_group.web.id</span>]</p>
 <p><span class="ln">7</span>&#160;&#160;<span class="t-flag">associate_public_ip_address</span> = <span class="t-id">true</span></p>
 <p><span class="ln">8</span>&#160;</p>
-<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">user_data</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">&lt;&lt;-EOT</span></p>
-<p><span class="ln">10</span>&#160;&#160;&#160;&#160;<span class="t-val">#!/bin/bash</span></p>
-<p><span class="ln">11</span>&#160;&#160;&#160;&#160;<span class="t-val">apt-get update &amp;&amp; apt-get install -y nginx</span></p>
-<p><span class="ln">12</span>&#160;&#160;<span class="t-val">EOT</span></p>
-<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">user_data_replace_on_change</span> = <span class="t-id">true</span></p>
-<p><span class="ln">14</span>&#160;</p>
-<p><span class="ln">15</span>&#160;&#160;<span class="t-flag">tags</span> = {</p>
-<p><span class="ln">16</span>&#160;&#160;&#160;&#160;<span class="t-flag">Name</span> = <span class="t-val">"aws-ugn-meetup-web"</span></p>
-<p><span class="ln">17</span>&#160;&#160;}</p>
-<p><span class="ln">18</span>}</p>
-<p><span class="ln">19</span>&#160;</p>
-<p><span class="ln">20</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
-<p><span class="ln">21</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
-<p><span class="ln">22</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
-<p><span class="ln">23</span>}</p>
+<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">user_data</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">file(</span><span class="t-val">"user_data.sh"</span><span class="t-id">)</span></p>
+<p><span class="ln">10</span>&#160;&#160;<span class="t-flag">user_data_replace_on_change</span> = <span class="t-id">true</span></p>
+<p><span class="ln">11</span>&#160;</p>
+<p><span class="ln">12</span>&#160;&#160;<span class="t-flag">tags</span> = {</p>
+<p><span class="ln">13</span>&#160;&#160;&#160;&#160;<span class="t-flag">Name</span> = <span class="t-val">"aws-ugn-meetup-web"</span></p>
+<p><span class="ln">14</span>&#160;&#160;}</p>
+<p><span class="ln">15</span>}</p>
+<p><span class="ln">16</span>&#160;</p>
+<p><span class="ln">17</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">18</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">19</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
+<p><span class="ln">20</span>}</p>
 </div>
 </div>
 <div class="um-notes">
@@ -2096,15 +2093,15 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="um-br" style="top:23px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Our provider, Ubuntu 24.04 (us-east-1), a small size, the first public subnet</p></div>
 <div class="um-br" style="top:115px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Inside our <b>security group</b></p></div>
 <div class="um-br" style="top:138px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP from boot, to download nginx</p></div>
-<div class="um-br" style="top:184px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>boot script</b>: installs nginx on first start</p></div>
-<div class="um-br" style="top:276px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>New script? Replace the instance</p></div>
-<div class="um-br" style="top:322px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>Name</b> tag, shown in the EC2 console</p></div>
-<div class="um-br" style="top:437px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
+<div class="um-br" style="top:184px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>Boot script</b>: installs nginx and our page</p></div>
+<div class="um-br" style="top:207px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>New script? Replace the instance</p></div>
+<div class="um-br" style="top:253px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>Name</b> tag, shown in the EC2 console</p></div>
+<div class="um-br" style="top:368px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
 </div>
 </div>
 </div>
 </div>
-<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. It sits inside the security group we just made, and gets a public IP as it boots. user_data is a boot script: on first start it installs nginx, and that public IP is what lets it download nginx. If we change the script, Terraform replaces the instance so the script runs again. AMI IDs are per Region, and this one is for us-east-1. The Name tag is what shows up in the Name column of the EC2 console. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
+<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. It sits inside the security group we just made, and gets a public IP as it boots. user_data runs a boot script, user_data.sh, on first start: it installs nginx and writes our own welcome page. The public IP from boot is what lets it download nginx. If we change the script, Terraform replaces the instance so the script runs again. AMI IDs are per Region, and this one is for us-east-1. The Name tag is what shows up in the Name column of the EC2 console. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -2249,15 +2246,15 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="cn-win va-win">
 <div class="cn-chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="cn-url">aws-ugn-meetup.purutuladhar.com</p></div>
 <div class="va-page">
-<h3>Welcome to nginx!</h3>
-<p>If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
-<p>For online documentation and support please refer to <u>nginx.org</u>.<br>Commercial support is available at <u>nginx.com</u>.</p>
-<p><i>Thank you for using nginx.</i></p>
+<h3>Welcome to Terraform on AWS demo!</h3>
+<p>If you see this page, the demo is working. Everything behind it, from the VPC to this DNS name, was built with Terraform.</p>
+<p>The code is on GitHub at <u>github.com/tuladhar/aws-ugn-meetup</u>.</p>
+<p><i>Thank you for listening to the talk!</i></p>
 </div>
 </div>
 </div>
 </div>
-<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is the nginx welcome page. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
+<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is our own welcome page, written by the boot script. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
