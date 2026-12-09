@@ -985,3 +985,18 @@ section#aws-console.pattern { justify-content: center; align-items: center; padd
 .um-compact .um-br p { font-size: 17px; }
 #add-sg > h2 { font-size: 96px; letter-spacing: -2px; }
 #add-sg .um-reg b { color: #5C4EE5; }
+/* visit-app slide: check DNS, curl, browser */
+#visit-app > h2 { font-size: 96px; letter-spacing: -2px; }
+#visit-app .va { display: grid; grid-template-columns: 720px 1fr; gap: 48px; margin-top: 28px; align-items: start; }
+#visit-app .va-left, #visit-app .va-right { display: flex; flex-direction: column; gap: 14px; }
+#visit-app .va-left .di-step:not(:first-child) { margin-top: 12px; }
+#visit-app .va-left .di-term .tw-body { padding: 14px 22px 16px; }
+#visit-app .va-left .di-term .tw-body p { font-size: 20px; line-height: 1.5; }
+#visit-app .va-solved { background: #F1F8F3; border: 3px solid #1E7B45; border-radius: 16px; margin-top: 22px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+#visit-app .va-solved p { font-size: 22px; line-height: 1.35; }
+#visit-app .va-solved .va-h { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; color: #1E7B45; }
+#visit-app .va-win { width: 100%; background: #FFFFFF; }
+#visit-app .va-page { padding: 44px 52px 56px; font-family: Tahoma, Verdana, Arial, sans-serif; color: #000000; display: flex; flex-direction: column; gap: 18px; }
+#visit-app .va-page h3 { font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 40px; font-weight: 700; }
+#visit-app .va-page p { font-size: 22px; line-height: 1.45; }
+#visit-app .va-page u { color: #0000EE; }

@@ -998,6 +998,21 @@ section#aws-console.pattern { justify-content: center; align-items: center; padd
 .um-compact .um-br p { font-size: 17px; }
 #add-sg > h2 { font-size: 96px; letter-spacing: -2px; }
 #add-sg .um-reg b { color: #5C4EE5; }
+/* visit-app slide: check DNS, curl, browser */
+#visit-app > h2 { font-size: 96px; letter-spacing: -2px; }
+#visit-app .va { display: grid; grid-template-columns: 720px 1fr; gap: 48px; margin-top: 28px; align-items: start; }
+#visit-app .va-left, #visit-app .va-right { display: flex; flex-direction: column; gap: 14px; }
+#visit-app .va-left .di-step:not(:first-child) { margin-top: 12px; }
+#visit-app .va-left .di-term .tw-body { padding: 14px 22px 16px; }
+#visit-app .va-left .di-term .tw-body p { font-size: 20px; line-height: 1.5; }
+#visit-app .va-solved { background: #F1F8F3; border: 3px solid #1E7B45; border-radius: 16px; margin-top: 22px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+#visit-app .va-solved p { font-size: 22px; line-height: 1.35; }
+#visit-app .va-solved .va-h { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; color: #1E7B45; }
+#visit-app .va-win { width: 100%; background: #FFFFFF; }
+#visit-app .va-page { padding: 44px 52px 56px; font-family: Tahoma, Verdana, Arial, sans-serif; color: #000000; display: flex; flex-direction: column; gap: 18px; }
+#visit-app .va-page h3 { font-family: Tahoma, Verdana, Arial, sans-serif; font-size: 40px; font-weight: 700; }
+#visit-app .va-page p { font-size: 22px; line-height: 1.45; }
+#visit-app .va-page u { color: #0000EE; }
 
 
 /* ---- player ---- */
@@ -2198,6 +2213,50 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 </div>
 </div>
 <aside>Last piece up the stack: the DNS record, so people can reach the app by name. Step one: create dns.tf. Step two: a resource block, type aws_route53_record, named web. It uses our provider, the hosted zone ID, the name aws-ugn-meetup.purutuladhar.com, and it’s an A record with a 60-second TTL. The records line points at aws_eip.web.public_ip: the Elastic IP from ec2.tf. One more reference, so Terraform knows to create the IP first. The tip: my domain, purutuladhar.com, lives in Cloudflare. I created the Route 53 hosted zone once, by hand, and added 4 NS records in Cloudflare that hand this subdomain over to Route 53. That way, destroying the demo never breaks the delegation. Step three: terraform plan, 1 to add, then terraform apply and type yes. Now open http://aws-ugn-meetup.purutuladhar.com in the browser: the nginx welcome page, served by the instance we just built.</aside>
+<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
+</section>
+
+<section id="visit-app" class="light">
+<div class="pat bgpat" aria-hidden="true"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
+<h2>Check it: visit the <span class="tf-purple">website</span></h2>
+<div class="va">
+<div class="va-left">
+<p class="di-step"><span class="num">1</span>Check the DNS record</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">dig</span> <span class="t-flag">+short</span> <span class="t-val">aws-ugn-meetup.purutuladhar.com</span></p>
+<p><span class="di-ok">54.156.179.154</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num">2</span>Check the web server</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">curl</span> <span class="t-flag">-I</span> <span class="t-val">http://aws-ugn-meetup.purutuladhar.com</span></p>
+<p><span class="di-ok">HTTP/1.1 200 OK</span></p>
+<p><span class="it-out">Server: </span><span class="t-val">nginx/1.24.0 (Ubuntu)</span></p>
+</div>
+</div>
+<div class="va-solved">
+<p class="va-h">✓ All from code</p>
+<p>VPC → security group → EC2 → public IP → DNS. Nothing clicked.</p>
+</div>
+</div>
+<div class="va-right">
+<p class="di-step"><span class="num">3</span>Open it in the browser</p>
+<div class="cn-win va-win">
+<div class="cn-chrome"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="cn-url">aws-ugn-meetup.purutuladhar.com</p></div>
+<div class="va-page">
+<h3>Welcome to nginx!</h3>
+<p>If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
+<p>For online documentation and support please refer to <u>nginx.org</u>.<br>Commercial support is available at <u>nginx.com</u>.</p>
+<p><i>Thank you for using nginx.</i></p>
+</div>
+</div>
+</div>
+</div>
+<aside>Did it work? Step one: dig asks DNS for our name, and it answers with the Elastic IP. Cloudflare hands the name to Route 53, and Route 53 answers with the record Terraform made. Step two: curl asks the server for the page. 200 OK, and the server is nginx: the boot script installed it, and the security group let port 80 in. Step three: open it in the browser, and there is the nginx welcome page. Everything behind it, the VPC, the security group, the instance, the IP and the DNS record, came from code. Nothing was clicked.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
