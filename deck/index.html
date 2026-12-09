@@ -974,6 +974,31 @@ section#aws-console.pattern { justify-content: center; align-items: center; padd
 /* print: backdrop-filter is not printed, so give the cover panel a solid fill */
 @media print { #cover .strip { background: rgba(251, 250, 246, 0.92); } }
 
+/* focus-sg slide: VPC done, security group in focus */
+#focus-sg > h2 { font-size: 66px; white-space: nowrap; letter-spacing: -1px; }
+#focus-sg .ex-list > .lbl { font-size: 34px; }
+#focus-sg .fv-dim { filter: blur(5px); opacity: 0.35; }
+#focus-sg .fv-on { color: var(--purple); font-weight: 700; }
+#focus-sg .vpc { border-color: #5C4EE5; box-shadow: 0 0 0 6px rgba(92, 78, 229, 0.15); }
+#focus-sg > h2 { font-size: 96px; line-height: 1.05; letter-spacing: -2px; }
+#focus-sg .vpc.fe-done { border-color: #1E7B45; box-shadow: 0 0 0 6px rgba(30, 123, 69, 0.14); }
+#focus-sg .fe-check { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #1E7B45; color: #FFFFFF; font-size: 18px; font-weight: 700; margin-right: 10px; vertical-align: middle; }
+#focus-sg .fe-ok { color: #1E7B45; font-weight: 600; }
+#focus-sg .fe-ok::marker { content: "✓  "; color: #1E7B45; font-weight: 700; }
+#focus-sg .fe-focus { box-shadow: 0 0 0 4px rgba(92, 78, 229, 0.35); }
+#focus-sg .fe-tick { position: absolute; right: -12px; bottom: -14px; z-index: 2; display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: #1E7B45; color: #FFFFFF; font-size: 17px; font-weight: 800; box-shadow: 0 2px 4px rgba(15, 27, 45, 0.18); }
+#focus-sg .fe-tick.inl { position: relative; right: auto; bottom: auto; vertical-align: middle; margin-left: 12px; }
+#focus-sg .chip.fe-focus { position: relative; background: #FFFFFF; color: #5C4EE5; border: 3px dashed #5C4EE5; box-shadow: none; }
+#focus-sg .fe-new { position: absolute; top: -14px; right: -10px; background: #5C4EE5; color: #FFFFFF; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; }
+#focus-sg .row { gap: 22px; }
+#focus-sg .sg.fs-focus { position: relative; background: #FFFFFF; border: 3px dashed #5C4EE5; box-shadow: 0 0 0 4px rgba(92, 78, 229, 0.25); }
+#focus-sg .sg.fs-focus > .fe-new { top: -14px; right: 18px; font-size: 15px; padding: 3px 10px; }
+/* compact code window for the longer sg.tf and ec2.tf */
+.um-compact .um-win .tw-body p { font-size: 16px; line-height: 23px; }
+.um-compact .um-br p { font-size: 17px; }
+#add-sg > h2 { font-size: 96px; letter-spacing: -2px; }
+#add-sg .um-reg b { color: #5C4EE5; }
+
 
 /* ---- player ---- */
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
@@ -1822,6 +1847,124 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
+<section id="focus-sg" class="light" style="justify-content:center; padding-top:80px; padding-bottom:72px">
+<div class="pat bgpat" aria-hidden="true"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
+<h2>VPC done. Next up the stack:<br>the <span class="tf-purple">security group</span></h2>
+<div class="ex">
+<div class="ex-diagram">
+<div class="r53 in fv-dim" style="--i:0"><p><b>Route 53</b> · aws-ugn-meetup.purutuladhar.com → A record → public IP</p></div>
+<x-shape kind="arrow-down" class="down fv-dim"></x-shape>
+<div class="vpc in fe-done" style="--i:1">
+<div class="vpc-head"><p class="lbl">VPC<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p><p class="chip">Internet gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
+<div class="subnets">
+<div class="subnet">
+<p class="lbl">Public subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
+<div class="sg fs-focus"><span class="fe-new">NEW</span>
+<p class="lbl" style="color:var(--purple)">Security group</p>
+<div class="row fv-dim"><p class="chip">EC2 instance</p><p class="chip">Public IP</p></div>
+</div>
+<div class="row" style="display:flex"><p class="chip">NAT gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
+</div>
+<div class="subnet priv">
+<p class="lbl">Private subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
+<div class="row fv-dim" style="display:flex"><p class="chip tf">Database</p></div>
+<p class="small fv-dim">Reaches the internet through the NAT gateway</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ex-list">
+<p class="lbl">Infrastructure "resources"</p>
+<ol>
+<li class="fe-ok">VPC</li>
+<li class="fe-ok">Subnets</li>
+<li class="fe-ok">Internet gateway</li>
+<li class="fe-ok">NAT gateway</li>
+<li class="fv-on">Security group</li>
+<li class="fv-dim">EC2 instance</li>
+<li class="fv-dim">Database</li>
+<li class="fv-dim">Public IP</li>
+<li class="fv-dim">Route 53 record</li>
+</ol>
+</div>
+</div>
+<aside>The VPC is done. Before the server itself, we add its firewall: a security group in the public subnet. It decides what traffic can reach the EC2 instance. For a web server, that is port 80. The instance, the public IP, the database and the DNS record still wait.</aside>
+<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
+</section>
+
+<section id="add-sg" class="light um-compact">
+<div class="pat bgpat" aria-hidden="true"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
+<h2>Add a <span class="tf-purple">security group</span></h2>
+<div class="um">
+<div class="um-left">
+<p class="di-step"><span class="num">1</span>Create sg.tf</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">touch</span> <span class="t-val">sg.tf</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>A firewall for the server</p>
+<div class="um-reg">
+<p>Nothing gets in unless a rule allows it.</p>
+<p>We open <b>port 80</b> for the website, and nothing else.</p>
+</div>
+<p class="di-step"><span class="num">3</span>Plan and apply</p>
+<div class="tw di-term um-plan">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">plan</span></p>
+<p><span class="t-c">  # aws_security_group.web will be created</span></p>
+<p><span class="di-ok">Plan: 1 to add</span><span class="it-out">, 0 to change, 0 to destroy.</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+<p><span class="di-ok">Apply complete! Resources: 1 added,</span></p>
+<p><span class="di-ok">0 changed, 0 destroyed.</span></p>
+</div>
+</div>
+</div>
+<div class="um-right">
+<p class="di-step"><span class="num">2</span>Open port 80 for the web</p>
+<div class="um-code">
+<div class="tw vsc di-term um-win">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">sg.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>sg.tf<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup-demo › sg.tf</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-act">resource</span> <span class="t-val">"aws_security_group"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">name</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"aws-ugn-meetup-web"</span></p>
+<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">vpc_id</span>&#160;&#160;&#160;= <span class="t-id">module.vpc.vpc_id</span></p>
+<p><span class="ln">5</span>&#160;</p>
+<p><span class="ln">6</span>&#160;&#160;<span class="t-flag">ingress</span> {</p>
+<p><span class="ln">7</span>&#160;&#160;&#160;&#160;<span class="t-flag">from_port</span>&#160;&#160;&#160;= <span class="t-id">80</span></p>
+<p><span class="ln">8</span>&#160;&#160;&#160;&#160;<span class="t-flag">to_port</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-id">80</span></p>
+<p><span class="ln">9</span>&#160;&#160;&#160;&#160;<span class="t-flag">protocol</span>&#160;&#160;&#160;&#160;= <span class="t-val">"tcp"</span></p>
+<p><span class="ln">10</span>&#160;&#160;&#160;&#160;<span class="t-flag">cidr_blocks</span> = [<span class="t-val">"0.0.0.0/0"</span>]</p>
+<p><span class="ln">11</span>&#160;&#160;}</p>
+<p><span class="ln">12</span>&#160;</p>
+<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">egress</span> {</p>
+<p><span class="ln">14</span>&#160;&#160;&#160;&#160;<span class="t-flag">from_port</span>&#160;&#160;&#160;= <span class="t-id">0</span></p>
+<p><span class="ln">15</span>&#160;&#160;&#160;&#160;<span class="t-flag">to_port</span>&#160;&#160;&#160;&#160;&#160;= <span class="t-id">0</span></p>
+<p><span class="ln">16</span>&#160;&#160;&#160;&#160;<span class="t-flag">protocol</span>&#160;&#160;&#160;&#160;= <span class="t-val">"-1"</span></p>
+<p><span class="ln">17</span>&#160;&#160;&#160;&#160;<span class="t-flag">cidr_blocks</span> = [<span class="t-val">"0.0.0.0/0"</span>]</p>
+<p><span class="ln">18</span>&#160;&#160;}</p>
+<p><span class="ln">19</span>}</p>
+</div>
+</div>
+<div class="um-notes">
+<div class="um-br" style="top:0px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_security_group</b>, named <b>web</b></p></div>
+<div class="um-br" style="top:23px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Our provider, a name, and it lives in our <b>VPC</b></p></div>
+<div class="um-br" style="top:115px; height:138px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>In</b>: allow web traffic, TCP port 80, from anywhere</p></div>
+<div class="um-br" style="top:276px; height:138px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p><b>Out</b>: allow everything, so the server can download nginx</p></div>
+</div>
+</div>
+</div>
+</div>
+<aside>Before the server, its firewall. Step one: create sg.tf. Step two: a resource block, type aws_security_group, named web, in our VPC: module.vpc.vpc_id comes straight from the VPC module. An ingress rule lets traffic in: TCP port 80, the web, from anywhere. Nothing else gets in, so no SSH. An egress rule lets traffic out, so the server can download nginx. The tip: a security group is a firewall around the instance; nothing gets in unless a rule allows it. Step three: terraform plan shows 1 to add, and apply creates it.</aside>
+<div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
+</section>
+
 <section id="focus-ec2" class="light" style="justify-content:center; padding-top:80px; padding-bottom:72px">
 <div class="pat bgpat" aria-hidden="true"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
 <h2>VPC done. Next up the stack:<br>the <span class="tf-purple">EC2 instance</span> and public IP</h2>
@@ -1835,7 +1978,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="subnet">
 <p class="lbl">Public subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="sg">
-<p class="lbl fv-dim" style="color:var(--purple)">Security group</p>
+<p class="lbl" style="color:var(--purple)">Security group<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="row"><p class="chip fe-focus">EC2 instance<span class="fe-new">NEW</span></p><p class="chip fe-focus">Public IP<span class="fe-new">NEW</span></p></div>
 </div>
 <div class="row" style="display:flex"><p class="chip">NAT gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
@@ -1855,7 +1998,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <li class="fe-ok">Subnets</li>
 <li class="fe-ok">Internet gateway</li>
 <li class="fe-ok">NAT gateway</li>
-<li class="fv-dim">Security group</li>
+<li class="fe-ok">Security group</li>
 <li class="fv-on">EC2 instance</li>
 <li class="fv-dim">Database</li>
 <li class="fv-on">Public IP</li>
@@ -1863,11 +2006,11 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 </ol>
 </div>
 </div>
-<aside>The VPC is done: the network, subnets, internet gateway and NAT gateway all exist. Now we move one step up the stack: the EC2 instance that runs our app, in the public subnet, and the public IP so people can reach it. The security group, the database and the DNS record still wait.</aside>
+<aside>The VPC and the security group are done: the network, subnets, internet gateway and NAT gateway all exist. Now we move one step up the stack: the EC2 instance that runs our app, inside the security group we just made, and the public IP so people can reach it. The database and the DNS record still wait.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
-<section id="add-ec2" class="light">
+<section id="add-ec2" class="light um-compact">
 <div class="pat bgpat" aria-hidden="true"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(10deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-6deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(16deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-10deg)"><img class="tf" src="images/terraform-logo.png" alt="" style="transform:rotate(6deg)"><img class="aws" src="images/aws-logo.png" alt="" style="transform:rotate(-14deg)"></div>
 <h2>Add <span class="tf-purple">EC2</span> and a public IP</h2>
 <div class="um">
@@ -1881,8 +2024,8 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 </div>
 <p class="di-step"><span class="num tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Resources link together</p>
 <div class="um-reg">
-<p><b class="mono">module.vpc.public_subnets[0]</b> and <b class="mono">aws_instance.web.id</b> link the pieces together.</p>
-<p>Terraform works out the order: VPC first, then the instance, then the IP.</p>
+<p><b class="mono">module.vpc.public_subnets[0]</b>, <b class="mono">aws_security_group.web.id</b> and <b class="mono">aws_instance.web.id</b> link the pieces together.</p>
+<p>Terraform works out the order for us.</p>
 </div>
 <p class="di-step"><span class="num">3</span>Plan and apply</p>
 <div class="tw di-term um-plan">
@@ -1908,35 +2051,44 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="vsc-crumb"><p>aws-ugn-meetup-demo › ec2.tf</p></div>
 <div class="tw-body">
 <p><span class="ln">1</span><span class="t-act">resource</span> <span class="t-val">"aws_instance"</span> <span class="t-val">"web"</span> {</p>
-<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span>&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">aws.aws-ugn-meetup</span></p>
-<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">ami</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; = <span class="t-val">"ami-0f3cf53976cd62294"</span></p>
-<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">instance_type</span> = <span class="t-val">"t3.micro"</span></p>
-<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">subnet_id</span>&#160;&#160;&#160;&#160; = <span class="t-id">module.vpc.public_subnets[0]</span></p>
-<p><span class="ln">6</span>&#160;</p>
-<p><span class="ln">7</span>&#160;&#160;<span class="t-flag">tags</span> = {</p>
-<p><span class="ln">8</span>&#160;&#160;&#160;&#160;<span class="t-flag">Name</span> = <span class="t-val">"aws-ugn-meetup-web"</span></p>
-<p><span class="ln">9</span>&#160;&#160;}</p>
-<p><span class="ln">10</span>}</p>
-<p><span class="ln">11</span>&#160;</p>
-<p><span class="ln">12</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
-<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
-<p><span class="ln">14</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
-<p><span class="ln">15</span>}</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">provider</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">ami</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"ami-0f3cf53976cd62294"</span></p>
+<p><span class="ln">4</span>&#160;&#160;<span class="t-flag">instance_type</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">"t3.micro"</span></p>
+<p><span class="ln">5</span>&#160;&#160;<span class="t-flag">subnet_id</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-id">module.vpc.public_subnets[0]</span></p>
+<p><span class="ln">6</span>&#160;&#160;<span class="t-flag">vpc_security_group_ids</span>&#160;&#160;&#160;&#160;&#160;&#160;= [<span class="t-id">aws_security_group.web.id</span>]</p>
+<p><span class="ln">7</span>&#160;&#160;<span class="t-flag">associate_public_ip_address</span> = <span class="t-id">true</span></p>
+<p><span class="ln">8</span>&#160;</p>
+<p><span class="ln">9</span>&#160;&#160;<span class="t-flag">user_data</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;= <span class="t-val">&lt;&lt;-EOT</span></p>
+<p><span class="ln">10</span>&#160;&#160;&#160;&#160;<span class="t-val">#!/bin/bash</span></p>
+<p><span class="ln">11</span>&#160;&#160;&#160;&#160;<span class="t-val">apt-get update &amp;&amp; apt-get install -y nginx</span></p>
+<p><span class="ln">12</span>&#160;&#160;<span class="t-val">EOT</span></p>
+<p><span class="ln">13</span>&#160;&#160;<span class="t-flag">user_data_replace_on_change</span> = <span class="t-id">true</span></p>
+<p><span class="ln">14</span>&#160;</p>
+<p><span class="ln">15</span>&#160;&#160;<span class="t-flag">tags</span> = {</p>
+<p><span class="ln">16</span>&#160;&#160;&#160;&#160;<span class="t-flag">Name</span> = <span class="t-val">"aws-ugn-meetup-web"</span></p>
+<p><span class="ln">17</span>&#160;&#160;}</p>
+<p><span class="ln">18</span>}</p>
+<p><span class="ln">19</span>&#160;</p>
+<p><span class="ln">20</span><span class="t-act">resource</span> <span class="t-val">"aws_eip"</span> <span class="t-val">"web"</span> {</p>
+<p><span class="ln">21</span>&#160;&#160;<span class="t-flag">provider</span> = <span class="t-id">aws.aws-ugn-meetup</span></p>
+<p><span class="ln">22</span>&#160;&#160;<span class="t-flag">instance</span> = <span class="t-id">aws_instance.web.id</span></p>
+<p><span class="ln">23</span>}</p>
 </div>
 </div>
 <div class="um-notes">
-<div class="um-br" style="top:0px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_instance</b>, named <b>web</b></p></div>
-<div class="um-br" style="top:28px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Use our <b>aws-ugn-meetup</b> provider</p></div>
-<div class="um-br" style="top:56px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Ubuntu 24.04 image (AMI ID, us-east-1)</p></div>
-<div class="um-br" style="top:84px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A small instance size</p></div>
-<div class="um-br" style="top:112px; height:28px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>In the VPC’s first public subnet</p></div>
-<div class="um-br" style="top:168px; height:84px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>Name</b> tag, shown in the EC2 console</p></div>
-<div class="um-br" style="top:308px; height:112px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
+<div class="um-br" style="top:0px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Resource <b>aws_instance</b>, named <b>web</b></p></div>
+<div class="um-br" style="top:23px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Our provider, Ubuntu 24.04 (us-east-1), a small size, the first public subnet</p></div>
+<div class="um-br" style="top:115px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>Inside our <b>security group</b></p></div>
+<div class="um-br" style="top:138px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP from boot, to download nginx</p></div>
+<div class="um-br" style="top:184px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>boot script</b>: installs nginx on first start</p></div>
+<div class="um-br" style="top:276px; height:23px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>New script? Replace the instance</p></div>
+<div class="um-br" style="top:322px; height:69px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A <b>Name</b> tag, shown in the EC2 console</p></div>
+<div class="um-br" style="top:437px; height:92px"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 Q9 1 9 8 L9 42 Q9 50 15 50 Q9 50 9 58 L9 92 Q9 99 2 99" vector-effect="non-scaling-stroke"/></svg><p>A public IP (Elastic IP), attached to the instance</p></div>
 </div>
 </div>
 </div>
 </div>
-<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. AMI IDs are per Region, and this one is for us-east-1. The Name tag is what shows up in the Name column of the EC2 console. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
+<aside>Next up the stack: the EC2 instance and its public IP. Step one: create ec2.tf. Terraform reads every .tf file in the folder, so splitting files is just for us. Step two: a resource block, type aws_instance, named web. It uses our aws-ugn-meetup provider, an Ubuntu 24.04 image by its AMI ID, a small t3.micro, and the first public subnet from our VPC module. It sits inside the security group we just made, and gets a public IP as it boots. user_data is a boot script: on first start it installs nginx, and that public IP is what lets it download nginx. If we change the script, Terraform replaces the instance so the script runs again. AMI IDs are per Region, and this one is for us-east-1. The Name tag is what shows up in the Name column of the EC2 console. Then an Elastic IP, a public IP address, attached to that instance. The tip: resources reference each other, like module.vpc.public_subnets[0] and aws_instance.web.id, and from those references Terraform works out the order on its own. Step three: terraform plan. The VPC already exists, so plan only shows the 2 new resources. Then terraform apply, type yes, and they’re created.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -1953,7 +2105,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="subnet">
 <p class="lbl">Public subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="sg">
-<p class="lbl fv-dim" style="color:var(--purple)">Security group</p>
+<p class="lbl" style="color:var(--purple)">Security group<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="row"><p class="chip tf">EC2 instance<span class="fe-tick" title="Provisioned by Terraform">✓</span></p><p class="chip">Public IP<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
 </div>
 <div class="row" style="display:flex"><p class="chip">NAT gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
@@ -1973,7 +2125,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <li class="fe-ok">Subnets</li>
 <li class="fe-ok">Internet gateway</li>
 <li class="fe-ok">NAT gateway</li>
-<li class="fv-dim">Security group</li>
+<li class="fe-ok">Security group</li>
 <li class="fe-ok">EC2 instance</li>
 <li class="fv-dim">Database</li>
 <li class="fe-ok">Public IP</li>
@@ -2045,7 +2197,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 </div>
 </div>
 </div>
-<aside>Last piece up the stack: the DNS record, so people can reach the app by name. Step one: create dns.tf. Step two: a resource block, type aws_route53_record, named web. It uses our provider, the hosted zone ID, the name aws-ugn-meetup.purutuladhar.com, and it’s an A record with a 60-second TTL. The records line points at aws_eip.web.public_ip: the Elastic IP from ec2.tf. One more reference, so Terraform knows to create the IP first. The tip: my domain, purutuladhar.com, lives in Cloudflare. I created the Route 53 hosted zone once, by hand, and added 4 NS records in Cloudflare that hand this subdomain over to Route 53. That way, destroying the demo never breaks the delegation. Step three: terraform plan, 1 to add, then terraform apply and type yes.</aside>
+<aside>Last piece up the stack: the DNS record, so people can reach the app by name. Step one: create dns.tf. Step two: a resource block, type aws_route53_record, named web. It uses our provider, the hosted zone ID, the name aws-ugn-meetup.purutuladhar.com, and it’s an A record with a 60-second TTL. The records line points at aws_eip.web.public_ip: the Elastic IP from ec2.tf. One more reference, so Terraform knows to create the IP first. The tip: my domain, purutuladhar.com, lives in Cloudflare. I created the Route 53 hosted zone once, by hand, and added 4 NS records in Cloudflare that hand this subdomain over to Route 53. That way, destroying the demo never breaks the delegation. Step three: terraform plan, 1 to add, then terraform apply and type yes. Now open http://aws-ugn-meetup.purutuladhar.com in the browser: the nginx welcome page, served by the instance we just built.</aside>
 <div class="wm" aria-hidden="true"><p>AWS User Group Nepal · From Cloud to Code</p><p class="wm-date">10 December 2026</p><p>Terraform on AWS by Puru Tuladhar</p></div>
 </section>
 
@@ -2101,7 +2253,7 @@ Hard-coded dependencies: every orange ID comes from the output of an earlier com
 <div class="tw-body">
 <p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">destroy</span></p>
 <p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
-<p><span class="di-ok">Destroy complete! Resources: 21 destroyed.</span></p>
+<p><span class="di-ok">Destroy complete! Resources: 22 destroyed.</span></p>
 </div>
 </div>
 <p class="q">The NAT gateway and the server cost money while they run.</p>

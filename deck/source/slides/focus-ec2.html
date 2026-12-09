@@ -10,7 +10,7 @@
 <div class="subnet">
 <p class="lbl">Public subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="sg">
-<p class="lbl fv-dim" style="color:var(--purple)">Security group</p>
+<p class="lbl" style="color:var(--purple)">Security group<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
 <div class="row"><p class="chip fe-focus">EC2 instance<span class="fe-new">NEW</span></p><p class="chip fe-focus">Public IP<span class="fe-new">NEW</span></p></div>
 </div>
 <div class="row" style="display:flex"><p class="chip">NAT gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
@@ -30,7 +30,7 @@
 <li class="fe-ok">Subnets</li>
 <li class="fe-ok">Internet gateway</li>
 <li class="fe-ok">NAT gateway</li>
-<li class="fv-dim">Security group</li>
+<li class="fe-ok">Security group</li>
 <li class="fv-on">EC2 instance</li>
 <li class="fv-dim">Database</li>
 <li class="fv-on">Public IP</li>
@@ -38,5 +38,5 @@
 </ol>
 </div>
 </div>
-<aside>The VPC is done: the network, subnets, internet gateway and NAT gateway all exist. Now we move one step up the stack: the EC2 instance that runs our app, in the public subnet, and the public IP so people can reach it. The security group, the database and the DNS record still wait.</aside>
+<aside>The VPC and the security group are done: the network, subnets, internet gateway and NAT gateway all exist. Now we move one step up the stack: the EC2 instance that runs our app, inside the security group we just made, and the public IP so people can reach it. The database and the DNS record still wait.</aside>
 </section>

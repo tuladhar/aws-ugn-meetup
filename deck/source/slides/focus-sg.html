@@ -1,0 +1,42 @@
+<section id="focus-sg" class="light" style="justify-content:center; padding-top:80px; padding-bottom:72px">
+<h2>VPC done. Next up the stack:<br>the <span class="tf-purple">security group</span></h2>
+<div class="ex">
+<div class="ex-diagram">
+<div class="r53 in fv-dim" style="--i:0"><p><b>Route 53</b> · aws-ugn-meetup.purutuladhar.com → A record → public IP</p></div>
+<x-shape kind="arrow-down" class="down fv-dim"></x-shape>
+<div class="vpc in fe-done" style="--i:1">
+<div class="vpc-head"><p class="lbl">VPC<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p><p class="chip">Internet gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
+<div class="subnets">
+<div class="subnet">
+<p class="lbl">Public subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
+<div class="sg fs-focus"><span class="fe-new">NEW</span>
+<p class="lbl" style="color:var(--purple)">Security group</p>
+<div class="row fv-dim"><p class="chip">EC2 instance</p><p class="chip">Public IP</p></div>
+</div>
+<div class="row" style="display:flex"><p class="chip">NAT gateway<span class="fe-tick" title="Provisioned by Terraform">✓</span></p></div>
+</div>
+<div class="subnet priv">
+<p class="lbl">Private subnet<span class="fe-tick inl" title="Provisioned by Terraform">✓</span></p>
+<div class="row fv-dim" style="display:flex"><p class="chip tf">Database</p></div>
+<p class="small fv-dim">Reaches the internet through the NAT gateway</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ex-list">
+<p class="lbl">Infrastructure "resources"</p>
+<ol>
+<li class="fe-ok">VPC</li>
+<li class="fe-ok">Subnets</li>
+<li class="fe-ok">Internet gateway</li>
+<li class="fe-ok">NAT gateway</li>
+<li class="fv-on">Security group</li>
+<li class="fv-dim">EC2 instance</li>
+<li class="fv-dim">Database</li>
+<li class="fv-dim">Public IP</li>
+<li class="fv-dim">Route 53 record</li>
+</ol>
+</div>
+</div>
+<aside>The VPC is done. Before the server itself, we add its firewall: a security group in the public subnet. It decides what traffic can reach the EC2 instance. For a web server, that is port 80. The instance, the public IP, the database and the DNS record still wait.</aside>
+</section>
