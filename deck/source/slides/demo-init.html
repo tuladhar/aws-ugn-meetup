@@ -1,0 +1,47 @@
+<section id="demo-init" class="light">
+<h2>Set up the <span class="tf-purple">demo</span> project</h2>
+<div class="di">
+<div class="di-col">
+<p class="di-step"><span class="num">1</span>Create a directory</p>
+<div class="tw di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">mkdir</span> <span class="t-val">aws-ugn-meetup-demo</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">cd</span> <span class="t-val">aws-ugn-meetup-demo</span></p>
+</div>
+</div>
+<p class="di-step"><span class="num">2</span>Add provider.tf</p>
+<div class="tw vsc di-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">provider.tf — aws-ugn-meetup-demo</p></div>
+<div class="vsc-tabs"><p class="vsc-tab"><span class="vsc-ico tf">tf</span>provider.tf<span class="vsc-x">×</span></p></div>
+<div class="vsc-crumb"><p>aws-ugn-meetup-demo › provider.tf</p></div>
+<div class="tw-body">
+<p><span class="ln">1</span><span class="t-act">provider</span> <span class="t-val">"aws"</span> {</p>
+<p><span class="ln">2</span>&#160;&#160;<span class="t-flag">alias</span>&#160;&#160;&#160;= <span class="t-val">"</span><span class="t-id">aws-ugn-meetup</span><span class="t-val">"</span></p>
+<p><span class="ln">3</span>&#160;&#160;<span class="t-flag">profile</span> = <span class="t-val">"</span><span class="t-id">aws-ugn-meetup</span><span class="t-val">"</span>&#160;&#160;<span class="t-c"># from ~/.aws/config</span></p>
+<p><span class="ln">4</span>}</p>
+</div>
+</div>
+</div>
+<div class="di-col">
+<p class="di-step"><span class="num">3</span>Run terraform init</p>
+<div class="tw di-term di-init">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal — aws-ugn-meetup-demo</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">init</span></p>
+<p>&#160;</p>
+<p><span class="it-out">Initializing the backend...</span></p>
+<p><span class="it-out">Initializing provider plugins...</span></p>
+<p><span class="it-out">- Finding latest version of </span><span class="t-val">hashicorp/aws</span><span class="it-out">...</span></p>
+<p><span class="it-out">- Installing </span><span class="t-val">hashicorp/aws</span><span class="it-out">...</span></p>
+<p>&#160;</p>
+<p><span class="it-out">Terraform has created a lock file</span></p>
+<p><span class="t-val">.terraform.lock.hcl</span></p>
+<p>&#160;</p>
+<p><span class="di-ok">Terraform has been successfully initialized!</span></p>
+</div>
+</div>
+</div>
+</div>
+<aside>Let’s start the demo. Make a directory called aws-ugn-meetup-demo and go into it. Add one file, provider.tf: an AWS provider with alias aws-ugn-meetup, using the aws-ugn-meetup profile we just saved with aws configure. No keys in the file. Then run terraform init. It sees we need the AWS provider, downloads the hashicorp/aws plugin into .terraform/, and writes a lock file so everyone gets the same version. Green message: we’re ready.</aside>
+</section>

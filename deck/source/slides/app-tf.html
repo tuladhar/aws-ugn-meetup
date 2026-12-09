@@ -1,0 +1,49 @@
+<section id="app-tf" class="light" style="justify-content:center; padding-top:80px; padding-bottom:72px">
+<h2>Simple 3-tier web application <span class="tf-purple">managed by Terraform</span></h2>
+<div class="ex">
+<div class="ex-diagram">
+<div class="r53 in" style="--i:0"><p><b>Route 53</b> · aws-ugn-meetup.purutuladhar.com → A record → public IP<span class="tfm inl" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p></div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="vpc in" style="--i:1">
+<div class="vpc-head"><p class="lbl">VPC<span class="tfm inl" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p><p class="chip hot">Internet gateway<span class="tfm" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p></div>
+<div class="subnets">
+<div class="subnet">
+<p class="lbl">Public subnet<span class="tfm inl" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p>
+<div class="sg">
+<p class="lbl" style="color:var(--purple)">Security group<span class="tfm inl" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p>
+<div class="row"><p class="chip tf">EC2 instance<span class="tfm" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p><p class="chip hot">Public IP<span class="tfm" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p></div>
+</div>
+<div class="row" style="display:flex"><p class="chip">NAT gateway<span class="tfm" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p></div>
+</div>
+<div class="subnet priv">
+<p class="lbl">Private subnet<span class="tfm inl" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p>
+<div class="row" style="display:flex"><p class="chip tf">Database<span class="tfm" title="Managed by Terraform"><img src="images/terraform-logo.png" alt=""></span></p></div>
+<p class="small">Reaches the internet through the NAT gateway</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ex-list">
+<p class="lbl">Infrastructure "resources"</p>
+<ol>
+<li>VPC</li>
+<li>Subnets</li>
+<li>Internet gateway</li>
+<li>NAT gateway</li>
+<li>Security group</li>
+<li>EC2 instance</li>
+<li>Database</li>
+<li>Public IP</li>
+<li>Route 53 record</li>
+</ol>
+</div>
+</div>
+<div class="pains5 solved" data-label="Solved">
+<div><p class="k">Repeatability</p><p class="q">Recreate it exactly, from code</p></div>
+<div><p class="k">Consistency</p><p class="q">Same code for dev, staging and prod</p></div>
+<div><p class="k">Reviewability</p><p class="q">Every change reviewed in a pull request</p></div>
+<div><p class="k">Accountability</p><p class="q">Git history shows who, what and when</p></div>
+<div><p class="k">Guarding change</p><p class="q">terraform plan previews every change</p></div>
+</div>
+<aside>Same app, same nine resources. But now every one of them is managed by Terraform: written down as code, in Git. And look at the box at the bottom: repeatability, consistency, reviewability, accountability, guarding change. Infrastructure as code solves every one of them.</aside>
+</section>

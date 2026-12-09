@@ -1,17 +1,19 @@
-<section id="review-ci" class="dark">
-<p class="eyebrow">Make it reviewable</p>
-<h2>Put it on GitHub, and let CI run Terraform</h2>
-<div class="flow5">
-<div class="step in" style="--i:0"><p class="n">01</p><h3>Change</h3><p>Edit the .tf code on a branch</p></div>
-<div class="step in" style="--i:1"><p class="n">02</p><h3>Pull request</h3><p>Open a PR on GitHub</p></div>
-<div class="step in" style="--i:2"><p class="n">03</p><h3>CI plans</h3><p class="cmd">terraform plan</p><p>Posted on the PR</p></div>
-<div class="step in" style="--i:3"><p class="n">04</p><h3>Review</h3><p>A teammate reads the plan and approves</p></div>
-<div class="step in" style="--i:4"><p class="n">05</p><h3>CI applies</h3><p class="cmd">terraform apply</p><p>Runs on merge</p></div>
+<section id="review-ci" class="light">
+<h2>How modern teams run <span class="tf-purple">Terraform</span></h2>
+<div class="rc-flow">
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">0</span>GitHub repo</p><p>Put the Terraform code in a GitHub repository</p></div>
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">1</span>Change</p><p>Edit the .tf code on a branch</p></div>
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">2</span>Pull request</p><p>Open a PR on GitHub</p></div>
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">3</span>CI plans</p><h3 class="hc-k1">terraform plan</h3><p>Posted on the PR</p></div>
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">4</span>Review</p><p>A teammate reads the plan and approves</p></div>
+<div class="hc-card rc-card"><p class="hc-tag"><span class="num">5</span>CI applies</p><h3 class="hc-k1">terraform apply</h3><p>Runs on merge</p></div>
 </div>
-<div class="fixes" style="margin-top:72px">
-<p class="fix">Repeatable</p><p class="fix">Consistent</p><p class="fix">Reviewable</p><p class="fix">Accountable</p><p class="fix">Guarded</p>
+<div class="pains5 solved" data-label="Solved">
+<div><p class="k">Repeatability</p><p class="q">Recreate it exactly, from code</p></div>
+<div><p class="k">Consistency</p><p class="q">Same code for dev, staging and prod</p></div>
+<div><p class="k">Reviewability</p><p class="q">Every change reviewed in a pull request</p></div>
+<div><p class="k">Accountability</p><p class="q">Git history shows who, what and when</p></div>
+<div><p class="k">Guarding change</p><p class="q">terraform plan previews every change</p></div>
 </div>
-<div class="spacer"></div>
-<p class="bridge">The five problems from the start, solved. That’s infrastructure as code.</p>
-<aside>Last step: put the code on GitHub and let CI run Terraform. Every change goes through a pull request; CI runs terraform plan and posts it on the PR; a teammate reviews the plan; when it merges, CI runs terraform apply. No one clicks in production. For this the state has to live somewhere shared, like S3, not on a laptop. And that’s the five problems from the start, solved: repeatable, consistent, reviewable, accountable, guarded.</aside>
+<aside>This is how modern teams run Terraform. Step zero: the Terraform code lives in a GitHub repository. Every change goes through a pull request; CI runs terraform plan and posts it on the PR; a teammate reviews the plan; when it merges, CI runs terraform apply. No one clicks in production. For this the state has to live somewhere shared, like S3, not on a laptop. And that’s the five problems from the start, solved: repeatability, consistency, reviewability, accountability, guarding change.</aside>
 </section>

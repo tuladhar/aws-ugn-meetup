@@ -1,0 +1,81 @@
+<section id="how-tf-works" class="light">
+<h2>How <span class="tf-purple">Terraform</span> works?</h2>
+<div class="htw">
+<svg class="htw-arrows" viewBox="0 0 1664 640" aria-hidden="true">
+<defs>
+<marker id="htw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker>
+<marker id="htw-ah-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E68A00"/></marker>
+<marker id="htw-ah-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5C4EE5"/></marker>
+</defs>
+<line x1="452" y1="196" x2="552" y2="196" stroke="#0F1B2D" stroke-width="4" marker-end="url(#htw-ah)"/>
+<line x1="246" y1="322" x2="246" y2="384" stroke="#E68A00" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<line x1="705" y1="384" x2="705" y2="320" stroke="#0F1B2D" stroke-width="4" marker-end="url(#htw-ah)"/>
+<line x1="973" y1="322" x2="973" y2="378" stroke="#5C4EE5" stroke-width="4" marker-start="url(#htw-ah-p)" marker-end="url(#htw-ah-p)"/>
+<line x1="1080" y1="196" x2="1332" y2="196" stroke="#E68A00" stroke-width="6" marker-end="url(#htw-ah-o)"/>
+</svg>
+
+<div class="htw-laptop">
+<p class="htw-lbl"><x-icon name="Laptop"></x-icon>Your laptop</p>
+</div>
+
+<div class="htw-card htw-code" style="left:40px; top:78px; width:412px;">
+<p class="htw-h"><x-icon name="FileCode"></x-icon>main.tf</p>
+<div class="htw-snip">
+<p><span class="t-act">resource</span> <span class="t-val">"aws_vpc"</span> <span class="t-val">"main"</span> {</p>
+<p>&#160;&#160;<span class="t-flag">provider</span>&#160;&#160;&#160;= <span class="t-id">aws.dev</span></p>
+<p>&#160;&#160;<span class="t-flag">cidr_block</span> = <span class="t-val">"10.0.0.0/16"</span></p>
+<p>}</p>
+</div>
+</div>
+<p class="htw-tag" style="left:460px; top:152px;">reads</p>
+<div class="htw-card htw-code" style="left:40px; top:384px; width:412px;">
+<p class="htw-h"><x-icon name="FileCode"></x-icon>provider.tf</p>
+<div class="htw-snip">
+<p><span class="t-act">provider</span> <span class="t-val">"aws"</span> {</p>
+<p>&#160;&#160;<span class="t-flag">alias</span>&#160;&#160;&#160;= <span class="t-val">"</span><span class="t-id">dev</span><span class="t-val">"</span></p>
+<p>&#160;&#160;<span class="t-flag">profile</span> = <span class="t-val">"</span><span class="t-id">dev</span><span class="t-val">"</span></p>
+<p>}</p>
+</div>
+</div>
+
+
+<div class="htw-term" style="left:560px; top:78px; width:520px; height:236px;">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="htw-term-body">
+<div class="htw-term-id"><img src="images/terraform-logo.png" alt=""><p>Terraform CLI</p></div>
+<p class="htw-prompt"><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span><span class="htw-caret"></span></p>
+</div>
+</div>
+
+<p class="htw-tag" style="left:718px; top:334px;">uses</p>
+<div class="htw-card htw-cred htw-sm" style="left:560px; top:392px; width:290px;">
+<p class="htw-h"><x-icon name="Key"></x-icon>Credentials</p>
+<div class="htw-snip">
+<p><span class="t-c"># ~/.aws/config</span></p>
+<p>[<span class="t-act">profile</span> <span class="t-id">dev</span>]</p>
+</div>
+</div>
+
+<p class="htw-tag" style="left:798px; top:334px; width:160px; text-align:right;">reads / writes</p>
+<div class="htw-card htw-state htw-sm" style="left:866px; top:392px; width:214px;">
+<p class="htw-h"><x-icon name="Database"></x-icon>State</p>
+<div class="htw-snip"><p><span class="t-val">terraform.tfstate</span></p></div>
+<p class="htw-note">Remembers what exists, so apply twice changes nothing</p>
+</div>
+
+<p class="htw-prov" style="left:1094px; top:150px;">Provisioning…</p>
+
+<div class="htw-aws">
+<p class="htw-lbl"><x-icon name="Cloud"></x-icon>AWS Cloud</p>
+<div class="htw-icons">
+<div class="htw-ico"><img src="images/aws/vpc.svg" alt=""><p>VPC</p></div>
+<div class="htw-ico"><img src="images/aws/subnet.svg" alt=""><p>Subnet</p></div>
+<div class="htw-ico glyph"><img src="images/aws/internet-gateway.svg" alt=""><p>Internet gateway</p></div>
+<div class="htw-ico"><img src="images/aws/ec2.svg" alt=""><p>EC2</p></div>
+<div class="htw-ico"><img src="images/aws/rds.svg" alt=""><p>RDS</p></div>
+<div class="htw-ico"><img src="images/aws/route53.svg" alt=""><p>Route 53</p></div>
+</div>
+</div>
+</div>
+<aside>Here’s how Terraform works. On your laptop you write .tf files: main.tf describes your resources, and provider.tf sets up an AWS provider with the alias “dev”, using the “dev” profile. The VPC says provider = aws.dev, which is the dotted link: it’s created with that provider. That profile lives in ~/.aws/config, the same place the AWS CLI reads it from. You run the Terraform CLI in your terminal. It reads your .tf files and uses that profile’s credentials to talk to your AWS account. terraform plan previews what will change, and terraform apply creates it. Terraform calls the AWS APIs and your resources appear in the cloud. Then it writes what it created to a state file, terraform.tfstate, on your laptop. Next time, it compares your code with the state, so running apply twice doesn’t create duplicates: that’s idempotency.</aside>
+</section>

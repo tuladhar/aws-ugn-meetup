@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{FONTS}}
+<style>
+/* ---- deck.css (from source/) ---- */
+{{DECK_CSS}}
+
+/* ---- player ---- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.stage { position: relative; width: 1920px; height: 1080px; flex: none; transform-origin: center center; overflow: hidden; }
+.stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; }
+.stage > section.active { display: flex; }
+/* no slide transitions or entrance animations */
+.stage *, .stage > section { animation: none !important; transition: none !important; }
+section aside { display: none; }
+img[data-missing] { visibility: hidden; }
+
+/* shapes */
+x-shape { display: block; flex: none; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-down"] { clip-path: polygon(30% 0, 70% 0, 70% 60%, 100% 60%, 50% 100%, 0 60%, 30% 60%); }
+svg.icon { display: block; }
+/* show code exactly as typed: no ~> or != ligatures */
+.code-block, .code-block *, .mono, code, [class*="cmd"], .term, .shell { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* chrome */
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: #FF9F1C; transition: width 200ms; z-index: 5; }
+.counter { position: fixed; right: 16px; bottom: 12px; font: 600 13px 'JetBrains Mono', monospace; color: #8794a8; z-index: 5; opacity: 0; transition: opacity 300ms; }
+body.show-ui .counter { opacity: 1; }
+.notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 35vh; overflow: auto; background: rgba(15,27,45,.94); color: #F6F5F1; font: 20px/1.5 Inter, Arial, sans-serif; padding: 20px 32px 28px; box-sizing: border-box; z-index: 6; display: none; }
+body.show-notes .notes { display: block; }
+.help { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(15,27,45,.94); color: #F6F5F1; font: 15px/1.7 Inter, Arial, sans-serif; padding: 14px 22px; border-radius: 10px; z-index: 7; display: none; }
+.help kbd { font: 600 13px 'JetBrains Mono', monospace; background: #2C3E58; border-radius: 4px; padding: 1px 7px; }
+body.show-help .help { display: block; }
+
+/* speaker view */
+body.speaker { background: #0F1B2D; color: #F6F5F1; font-family: Inter, Arial, sans-serif; overflow: hidden; }
+body.speaker .viewport, body.speaker .progress, body.speaker .counter, body.speaker .notes, body.speaker .help { display: none !important; }
+.sp { position: fixed; inset: 0; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto 1fr; gap: 20px; padding: 20px; box-sizing: border-box; }
+.sp-bar { grid-column: 1 / -1; display: flex; gap: 32px; align-items: baseline; font: 600 28px 'JetBrains Mono', monospace; }
+.sp-bar .t { color: #FF9F1C; }
+.sp-bar button { font: inherit; font-size: 16px; background: #2C3E58; color: inherit; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.sp-left { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.sp-right { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.sp-frame { position: relative; overflow: hidden; background: #000; border-radius: 8px; }
+.sp-frame .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.sp-label { font: 600 14px 'JetBrains Mono', monospace; color: #B9C4D4; text-transform: uppercase; letter-spacing: 2px; }
+.sp-notes { flex: 1; overflow: auto; font-size: 26px; line-height: 1.5; background: #16263D; border-radius: 8px; padding: 20px 24px; }
+
+/* print / save as PDF: one slide per page */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  .viewport { position: static; display: block; }
+  .stage { transform: none !important; width: auto; height: auto; overflow: visible; }
+  .stage > section { position: relative; display: flex !important; animation: none !important; break-after: page; overflow: hidden; }
+  .stage .in { animation: none !important; }
+  .progress, .counter, .notes, .help, .sp { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+{{SLIDES}}
+</div></div>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="notes" id="notes"></div>
+<div class="help" id="help">
+<kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> first/last ·
+<kbd>F</kbd> fullscreen · <kbd>N</kbd> notes · <kbd>S</kbd> speaker view · <kbd>?</kbd> this help<br>
+Save as PDF: print (<kbd>⌘P</kbd>), destination “Save as PDF”, background graphics on.
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
+  var total = slides.length;
+  var speaker = /[?&]speaker\b/.test(location.search);
+  var cur = 0;
+
+  // Hide images whose file is missing instead of showing a broken icon.
+  document.querySelectorAll('img').forEach(function (img) {
+    img.addEventListener('error', function () { img.setAttribute('data-missing', ''); });
+  });
+
+  function clamp(n) { return Math.max(0, Math.min(total - 1, n)); }
+  function notesOf(i) {
+    var a = slides[i] && slides[i].querySelector('aside');
+    return a ? a.innerHTML : '';
+  }
+  function show(container, list, i) {
+    list.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+  }
+
+  // ---- audience view ----
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  var speakerWin = null, opener = window.opener;
+
+  function go(i, fromRemote) {
+    i = clamp(i);
+    cur = i;
+    show(stage, slides, i);
+    if (!speaker) {
+      document.getElementById('progress').style.width = ((i + 1) / total * 100) + '%';
+      document.getElementById('counter').textContent = (i + 1) + ' / ' + total;
+      document.getElementById('notes').innerHTML = notesOf(i) || '<em>No notes</em>';
+      if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+      if (speakerWin && !speakerWin.closed && !fromRemote) speakerWin.postMessage({ deck: 'go', i: i }, '*');
+    } else {
+      renderSpeaker();
+      if (opener && !opener.closed && !fromRemote) opener.postMessage({ deck: 'go', i: i }, '*');
+    }
+  }
+
+  function key(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { go(cur - 1); }
+    else if (k === 'Home') { go(0); }
+    else if (k === 'End') { go(total - 1); }
+    else if (!speaker && (k === 'f' || k === 'F')) {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+    else if (!speaker && (k === 'n' || k === 'N')) { document.body.classList.toggle('show-notes'); }
+    else if (!speaker && (k === 's' || k === 'S')) { openSpeaker(); }
+    else if (!speaker && (k === '?' || k === 'h' || k === 'H')) { document.body.classList.toggle('show-help'); }
+    else if (k === 'Escape') { document.body.classList.remove('show-help'); }
+    else return;
+    e.preventDefault();
+  }
+
+  function openSpeaker() {
+    var url = location.href.split('#')[0].split('?')[0] + '?speaker#' + (cur + 1);
+    speakerWin = window.open(url, 'deck-speaker', 'width=1280,height=760');
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.deck !== 'go') return;
+    if (!speaker && e.source) speakerWin = e.source;
+    go(d.i, true);
+  });
+
+  // ---- speaker view ----
+  var nextStage, nextSlides, timerStart = null, curFrame, nextFrame;
+
+  function buildSpeaker() {
+    document.body.classList.add('speaker');
+    document.title = 'Speaker view · ' + document.title;
+    var sp = document.createElement('div');
+    sp.className = 'sp';
+    sp.innerHTML =
+      '<div class="sp-bar"><span id="sp-count"></span><span class="t" id="sp-timer">00:00</span>' +
+      '<span id="sp-clock"></span><button id="sp-reset">Reset timer</button></div>' +
+      '<div class="sp-left"><div class="sp-label">Current</div><div class="sp-frame" id="sp-cur"></div></div>' +
+      '<div class="sp-right"><div class="sp-label">Next</div><div class="sp-frame" id="sp-next"></div>' +
+      '<div class="sp-label">Notes</div><div class="sp-notes" id="sp-notes"></div></div>';
+    document.body.appendChild(sp);
+    curFrame = document.getElementById('sp-cur');
+    nextFrame = document.getElementById('sp-next');
+    curFrame.appendChild(stage);
+    nextStage = stage.cloneNode(true);
+    nextStage.id = 'stage-next';
+    nextFrame.appendChild(nextStage);
+    nextSlides = Array.prototype.slice.call(nextStage.querySelectorAll(':scope > section'));
+    nextSlides.forEach(function (s) { s.removeAttribute('data-transition'); s.querySelectorAll('.in').forEach(function (el) { el.classList.remove('in'); }); });
+    document.getElementById('sp-reset').onclick = function () { timerStart = Date.now(); tick(); };
+    timerStart = Date.now();
+    setInterval(tick, 1000);
+    window.addEventListener('resize', fitSpeaker);
+    curFrame.addEventListener('click', function () { go(cur + 1); });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var s = Math.floor((Date.now() - timerStart) / 1000);
+    document.getElementById('sp-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+    var d = new Date();
+    document.getElementById('sp-clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function fitFrame(frame, st) {
+    var w = frame.clientWidth;
+    frame.style.height = (w * 1080 / 1920) + 'px';
+    st.style.transform = 'scale(' + (w / 1920) + ')';
+  }
+  function fitSpeaker() { fitFrame(curFrame, stage); fitFrame(nextFrame, nextStage); }
+  function renderSpeaker() {
+    document.getElementById('sp-count').textContent = (cur + 1) + ' / ' + total;
+    document.getElementById('sp-notes').innerHTML = notesOf(cur) || '<em>No notes</em>';
+    if (cur + 1 < total) { nextFrame.style.visibility = ''; show(nextStage, nextSlides, cur + 1); }
+    else { nextFrame.style.visibility = 'hidden'; }
+    fitSpeaker();
+  }
+
+  // ---- start ----
+  var start = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  if (speaker) {
+    buildSpeaker();
+  } else {
+    fit();
+    window.addEventListener('resize', fit);
+    stage.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      go(e.clientX > window.innerWidth / 3 ? cur + 1 : cur - 1);
+    });
+    var tx = null;
+    window.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    window.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 50) go(dx < 0 ? cur + 1 : cur - 1);
+    });
+    var uiTimer;
+    window.addEventListener('mousemove', function () {
+      document.body.classList.add('show-ui');
+      clearTimeout(uiTimer);
+      uiTimer = setTimeout(function () { document.body.classList.remove('show-ui'); }, 1500);
+    });
+    window.addEventListener('hashchange', function () {
+      var n = clamp((parseInt(location.hash.slice(1), 10) || 1) - 1);
+      if (n !== cur) go(n);
+    });
+  }
+  document.addEventListener('keydown', key);
+  go(start, true);
+})();
+</script>
+</body>
+</html>

@@ -1,12 +1,12 @@
-<section id="core-workflow" class="dark">
-<p class="eyebrow">Step 6</p>
-<h2>The core Terraform workflow</h2>
-<div class="cw">
-<div class="cw-step in" style="--i:0"><p class="n">01</p><h3>Initialize</h3><p class="cmd">terraform init</p><p class="d">Downloads the AWS provider plugin defined in provider.tf.</p></div>
-<div class="cw-step in" style="--i:1"><p class="n">02</p><h3>Plan</h3><p class="cmd">terraform plan</p><p class="d">Previews infrastructure changes before applying them.</p></div>
-<div class="cw-step in" style="--i:2"><p class="n">03</p><h3>Apply</h3><p class="cmd">terraform apply</p><p class="d">Provisions the resources in your AWS account.</p></div>
+<section id="core-workflow" class="light">
+<h2>The core <span class="tf-purple">Terraform</span> workflow</h2>
+<div class="cwf">
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">1</span>Initialize</p><h3 class="hc-k1">terraform init</h3><p>Downloads the AWS provider and any modules.</p></div>
+<p class="cwf-arrow" aria-hidden="true">→</p>
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">2</span>Plan</p><h3 class="hc-k1">terraform plan</h3><p>Previews the changes, without touching anything.</p></div>
+<p class="cwf-arrow" aria-hidden="true">→</p>
+<div class="hc-card cwf-card"><p class="hc-tag"><span class="num">3</span>Apply</p><h3 class="hc-k1">terraform apply</h3><p>Creates or changes the resources in your AWS account.</p></div>
 </div>
-<div class="spacer"></div>
-<p class="bridge">Init once. Then plan and apply, every time you change the code.</p>
-<aside>Three commands. Init downloads the AWS provider plugin. Plan shows what will change, without touching anything. Apply makes the changes in your AWS account. You init once per project, then loop plan and apply as the code changes.</aside>
+<p class="di-step cwf-tip"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>Init once. Then plan and apply, every time you change the code.</p>
+<aside>Three commands, the ones we just used. Init downloads the AWS provider and any modules. Plan shows what will change, without touching anything. Apply makes the changes in your AWS account. You init once per project, then loop plan and apply as the code changes.</aside>
 </section>

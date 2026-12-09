@@ -1,13 +1,46 @@
-<section id="try-it" class="dark">
-<p class="eyebrow">Your turn</p>
-<h2>All of this code is on GitHub. Run it yourself.</h2>
-<p class="repo">github.com/tuladhar/aws-ugn-meetup</p>
-<div class="code-block try">
-<p><span class="c-c">$</span> git clone https://github.com/tuladhar/aws-ugn-meetup.git</p>
-<p><span class="c-c">$</span> cd aws-ugn-meetup/terraform-code/myawesomeapp</p>
-<p><span class="c-c">$</span> terraform init</p>
-<p><span class="c-c">$</span> terraform apply&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c-c"># type yes, then open the URL it prints</span></p>
+<section id="try-it" class="light">
+<h2>Run it <span class="tf-purple">yourself</span></h2>
+<div class="ty">
+<div class="ty-col">
+<p class="di-step"><span class="num">1</span>Clone the repo</p>
+<div class="tw di-term ">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">git</span> <span class="t-act">clone</span> <span class="t-val">https://github.com/tuladhar/aws-ugn-meetup</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">cd</span> <span class="t-val">aws-ugn-meetup/terraform-code/aws-ugn-meetup-demo</span></p>
 </div>
-<p class="warn-line"><b>When you’re done: terraform destroy.</b> The NAT gateway and the server cost money while they run.</p>
-<aside>Everything we built today is on GitHub at github.com/tuladhar/aws-ugn-meetup. Clone it, run terraform init and terraform apply in your own AWS account, and open the URL it prints. Then please run terraform destroy: the NAT gateway and the server cost money while they run.</aside>
+</div>
+<p class="di-step"><span class="num">2</span>Make it yours</p>
+<div class="um-reg">
+<p>Set <b class="mono">profile</b> in provider.tf to your own AWS profile.</p>
+<p>Delete <b class="mono">dns.tf</b>: it needs my domain’s hosted zone.</p>
+</div>
+<p class="di-step"><span class="num">3</span>Init, plan and apply</p>
+<div class="tw di-term ">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">init</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">plan</span></p>
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">apply</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+</div>
+</div>
+</div>
+<div class="ty-col">
+<p class="di-step"><span class="num tip"><x-icon name="Lightbulb"></x-icon></span>All the code is on GitHub</p>
+<p class="it-link ty-link"><a href="https://github.com/tuladhar/aws-ugn-meetup" target="_blank" rel="noopener"><x-icon name="Link"></x-icon>github.com/tuladhar/aws-ugn-meetup</a></p>
+<div class="pains5 ty-warn" data-label="When you’re done">
+<div class="tw di-term ">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">destroy</span></p>
+<p><span class="it-out">  Enter a value: </span><span class="t-val">yes</span></p>
+<p><span class="di-ok">Destroy complete! Resources: 21 destroyed.</span></p>
+</div>
+</div>
+<p class="q">The NAT gateway and the server cost money while they run.</p>
+</div>
+</div>
+</div>
+<aside>Everything we built today is on GitHub at github.com/tuladhar/aws-ugn-meetup. Clone it and go into terraform-code/aws-ugn-meetup-demo. Two changes first: set profile in provider.tf to your own AWS profile, and delete dns.tf, because it needs my domain’s hosted zone. Then terraform init, terraform plan to see what it will create, and terraform apply. And when you’re done, please run terraform destroy: the NAT gateway and the server cost money while they run.</aside>
 </section>

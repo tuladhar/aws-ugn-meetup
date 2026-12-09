@@ -1,27 +1,30 @@
 <section id="tf-init" class="light">
-<p class="eyebrow">Step 7</p>
-<h2>terraform init: get ready to go</h2>
-<div class="init">
-<div class="code-block">
-<p><span class="c-c">$</span> terraform init</p>
-<p>&#160;</p>
-<p>Initializing the backend...</p>
-<p>Initializing provider plugins...</p>
-<p>- Finding hashicorp/aws versions matching <span class="c-s">"~&gt; 5.0"</span>...</p>
-<p>- Installing <span class="c-s">hashicorp/aws v5.x.x</span>...</p>
-<p>- Installed <span class="c-s">hashicorp/aws v5.x.x</span> (signed by HashiCorp)</p>
-<p>&#160;</p>
-<p>Terraform has created a lock file <span class="c-s">.terraform.lock.hcl</span></p>
-<p>&#160;</p>
-<p><span class="c-ok">Terraform has been successfully initialized!</span></p>
-</div>
-<div class="init-notes">
-<div class="in" style="--i:0"><h3>Downloads the AWS provider</h3><p>The plugin that turns your .tf files into AWS API calls, saved in .terraform/</p></div>
-<div class="in" style="--i:1"><h3>Locks the version</h3><p>.terraform.lock.hcl makes every teammate get the same provider.</p></div>
-<div class="in" style="--i:2"><h3>Sets up the backend</h3><p>Where state will live. Local for now.</p></div>
-<div class="prov in" style="--i:3"><h3>Remember: many providers</h3><p>Terraform works with many. Today we only need one.</p>
-<div class="row"><p class="chip on">AWS</p><p class="chip off">Azure</p><p class="chip off">Google Cloud</p><p class="chip off">Cloudflare</p><p class="chip off">GitHub</p></div></div>
+<h2>What does <span class="tf-purple">terraform init</span> do?</h2>
+<div class="ti">
+<div class="tw di-term ti-term">
+<div class="tw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><p class="tw-title">Terminal</p></div>
+<div class="tw-body">
+<p><span class="it-p">$</span> <span class="t-cmd">terraform</span> <span class="t-act">init</span></p>
+<p><span class="it-out">Initializing the backend...</span></p>
+<p><span class="it-out">Initializing modules...</span></p>
+<p><span class="it-out">Downloading <span class="t-val">terraform-aws-modules/vpc/aws 6.9.0</span></span></p>
+<p><span class="it-out">Initializing provider plugins...</span></p>
+<p><span class="it-out">- Finding hashicorp/aws versions matching <span class="t-val">"&gt;= 6.28.0"</span></span></p>
+<p><span class="it-out">- Installed <span class="t-val">hashicorp/aws v6.75.0</span> (signed by HashiCorp)</span></p>
+<p><span class="it-out">Terraform has created a lock file <span class="t-val">.terraform.lock.hcl</span></span></p>
+<p><span class="di-ok">Terraform has been successfully initialized!</span></p>
 </div>
 </div>
-<aside>First command: terraform init. Remember, Terraform works with many providers: AWS, Azure, Google Cloud, Cloudflare, GitHub and more. Here we only work with AWS, so init downloads just the AWS provider, locks its version in .terraform.lock.hcl, and sets up where state will live. After this, everything is ready to go.</aside>
+<div class="ti-notes">
+<div><p class="di-step"><span class="num">1</span>Downloads modules</p><p class="ti-q">The VPC module from the Registry, into <b class="mono">.terraform/</b></p></div>
+<div><p class="di-step"><span class="num">2</span>Downloads the AWS provider</p><p class="ti-q">The plugin that turns .tf files into AWS API calls</p></div>
+<div><p class="di-step"><span class="num">3</span>Locks the version</p><p class="ti-q"><b class="mono">.terraform.lock.hcl</b> gives every teammate the same provider</p></div>
+<div><p class="di-step"><span class="num">4</span>Sets up the backend</p><p class="ti-q">Where state lives. Local for now.</p></div>
+</div>
+</div>
+<div class="ti-prov">
+<p class="ti-prov-h">Many providers, one workflow:</p>
+<div class="row"><p class="chip on">AWS</p><p class="chip off">Azure</p><p class="chip off">Google Cloud</p><p class="chip off">Cloudflare</p><p class="chip off">GitHub</p></div>
+</div>
+<aside>We ran terraform init a few times today. Here’s what it does. It downloads modules, like the VPC module from the Registry, into the .terraform folder. It downloads the AWS provider, the plugin that turns our .tf files into AWS API calls. It locks the provider version in .terraform.lock.hcl, so every teammate gets the same one. And it sets up the backend, where state lives: local for now. Terraform works with many providers: AWS, Azure, Google Cloud, Cloudflare, GitHub. Today we only needed one.</aside>
 </section>
