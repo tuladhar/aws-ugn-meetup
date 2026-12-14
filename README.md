@@ -9,4 +9,6 @@ On LinkedIn, from the organizers (AWS User Group Nepal):
 - `terraform-code/`: the myawesomeapp Terraform code
 - `speaker-prep/`: event details, the organizers' brief, the original slide outline and demo runbook
 
+Slides as a PDF: [deck/Terraform-on-AWS.pdf](deck/Terraform-on-AWS.pdf)
+
 Deck due to the organizers: 9 December 2026, 5:00 PM NPT.
