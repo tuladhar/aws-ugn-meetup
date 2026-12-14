@@ -10,7 +10,7 @@ On LinkedIn, from the organizers (AWS User Group Nepal):
 <img src="images/event-poster.jpg" width="420" alt="Event poster: AWS User Group Nepal with Ycotek present From Cloud to Code, Building Modern AWS Infrastructure. Speakers Anjil Sharma and Puru Tuladhar, 10 December 2026, 4:45 to 7:00 PM, Ycotek, Shikali Marg, Lalitpur">
 
 - `deck/`: the slide deck (link, source files, images)
-- `terraform-code/`: the myawesomeapp Terraform code
+- `terraform-code/`: the Terraform code from the live demo
 - `speaker-prep/`: event details, the organizers' brief, the original slide outline and demo runbook
 
 Slides as a PDF: [deck/Terraform-on-AWS.pdf](deck/Terraform-on-AWS.pdf)
